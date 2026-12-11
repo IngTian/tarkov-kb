@@ -35,6 +35,7 @@ An open knowledge base on Escape from Tarkov mechanics, starting with **ballisti
 | [[Damage Through Armor]] | weakened penetrating rounds, blunt damage, layer order |
 | [[Body Hit Zones]] | HP per part, blacked-out limbs, hitbox thresholds, fragmentation |
 | [[Hits to Kill]] | the kill curve, and how to compare loadouts |
+| [[Stash Layout]] | where to keep items: the stash as a knapsack, a greedy rule and its bound |
 | [[Ammo]] | every round's stats, by caliber, with the highest class it always penetrates |
 | [[Armor Plates]] | every plate: class, durability, material, effective durability |
 | [[Body Armor]] | every vest and armored rig: soft armor by zone, plate slots |

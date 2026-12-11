@@ -26,3 +26,7 @@
 - Ingested the SPT database (the 0.16.9 project and a 1.3.5 fork) and the community's reading of the decompiled bot-aiming code, cross-checked against SAIN. Added [[How Bots Shoot]], [[Bots]], [[SPT Database]] and [[Bot AI Code]].
 - Added [[Time to Kill]]: you against Tagilla, Tagilla against you, and P(win). Added `duel`, bot health, deliberate misses, random first-shot delays, reloads and per-pellet buckshot to `tools/combat.py`.
 - Corrections: the live game is 1.3.5, not 1.0, so every page was relabelled. The blacked-out-part factors now come from the game data (source × received 0.7, an inference), which raised M855's median rounds to kill Tagilla from 70 to 77.
+
+## [2026-12-11] query | stash layout
+- Added [[Stash Layout]]: the stash as an optimization problem (minimize expected actions to retrieve an item), its simplifications, and the result that ranking items by use per cell is within one item's usage share of the best layout.
+- Toy examples checked by trying every plan. Further reading covers knapsack, warehouse slotting, rectangle packing and move-to-front.
