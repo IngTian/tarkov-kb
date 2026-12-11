@@ -7,7 +7,7 @@ A knowledge base on Escape from Tarkov mechanics, written and maintained by LLM 
 **In:** how the game's systems work, with the evidence behind each claim. It starts with ballistics: penetration, armor durability, damage, health and hits to kill. Other systems (recoil, ergonomics, medical, bleeds) are welcome under the same rules.
 
 **Out:**
-- Item stat tables. Stats change with patches and live in the tarkov.dev API; pages link to it and never copy a table of stats.
+- Hand-written item stat tables. Stats change with patches, so they live only in the generated `Data/` and `db/`, dated by snapshot.
 - Copyrighted text or code. Pages restate a formula or a fact in their own words and cite where it came from. Don't paste wiki prose or source code into this repository.
 - Cheats, exploits and anything that breaks the game's rules.
 
@@ -18,7 +18,8 @@ A knowledge base on Escape from Tarkov mechanics, written and maintained by LLM 
 - `Sources/`: one page per source: an official patch note, a community engine, an API schema. It says what the source is, where to find it (a permalink or commit hash), what it says, and where it disagrees with other sources.
 - `Log.md`: the append-only history.
 - `_templates/`: page templates (`Mechanic.md`, `Source.md`) and callout inserts, used with Obsidian's core Templates plugin.
-- `tools/ballistics.py`: the reference implementation of the formulas on the mechanic pages. Standard library only; `python3 tools/ballistics.py` runs its self-checks.
+- `tools/ballistics.py`: the formulas on the mechanic pages. `tools/combat.py`: shot-by-shot fights (accuracy, ricochet, armor stacks per zone, limb spreading, time to kill). `tools/build_data.py`: regenerates `db/` and `Data/` from live data. Standard library only; running `ballistics.py` or `combat.py` runs its self-checks.
+- `Data/` (generated tables) and `db/` (the same data as CSV and JSON for code). Never edit them by hand; rerun `tools/build_data.py`.
 - `.obsidian/`: the shared look. Minimal theme, Minimal Settings, and the `kb-callouts` and `kb-tables` snippets.
 
 ## Pages
