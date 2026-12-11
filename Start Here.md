@@ -29,7 +29,12 @@ An open knowledge base on Escape from Tarkov mechanics, starting with **ballisti
 | [[Damage Through Armor]] | weakened penetrating rounds, blunt damage, layer order |
 | [[Body Hit Zones]] | HP per part, blacked-out limbs, hitbox thresholds, fragmentation |
 | [[Hits to Kill]] | the kill curve, and how to compare loadouts |
+| [[Ammo]] | every round's stats, by caliber, with the highest class it always penetrates |
+| [[Armor Plates]] | every plate: class, durability, material, effective durability |
+| [[Body Armor]] | every vest and armored rig: soft armor by zone, plate slots |
+| [[Helmets]] | every helmet and face shield, per armored part, with ricochet parameters |
 | [[BSG Patch 0.14.6.0]] | official notes: guaranteed penetration, the hitbox rework |
+| [[eftarkov.com]] | the Chinese EFT wiki, used to cross-check the database |
 | [[TarkovGunsmith Ballistics Engine]] | the community engine most formulas come from, and its disagreements |
 | [[tarkov.dev API]] | where live ammo and armor stats come from |
 
@@ -40,6 +45,5 @@ An open knowledge base on Escape from Tarkov mechanics, starting with **ballisti
 > - Ricochet and impact angle, helmets and face shields.
 > - Blacked-out-limb multipliers other than legs, and HP for the stomach and arms (unverified).
 > - Bleeds, buckshot, and fights where hits land on several zones.
-> - A live check against the tarkov.dev API, which was down when these pages were written.
 
 Changes are recorded in [[Log]].

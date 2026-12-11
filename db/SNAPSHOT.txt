@@ -1,0 +1,1 @@
+fetched 2026-12-11 from https://json.tarkov.dev/regular/items and https://json.tarkov.dev/regular/items_en

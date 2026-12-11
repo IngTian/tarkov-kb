@@ -1,37 +1,30 @@
 > [!info]
-> **Type:** Source (data API) · **Read:** 2026-12-10
+> **Type:** Source (data) · **Read:** 2026-12-11
 > **Tags:** #Type/Source #Topic/Data
-> **Where:** `https://api.tarkov.dev/graphql`, with its schema in `schema-static.mjs` of https://github.com/the-hideout/tarkov-api (GPL-3.0)
-> **Used by:** [[Hits to Kill]], [[Armor Durability Damage]], [[Damage Through Armor]], [[Body Hit Zones]]
+> **Where:** the data cache `https://json.tarkov.dev/regular/items` plus English names from `items_en`; the GraphQL API `https://api.tarkov.dev/graphql`; its schema in `schema-static.mjs` of https://github.com/the-hideout/tarkov-api (GPL-3.0)
+> **Used by:** [[Ammo]], [[Armor Plates]], [[Body Armor]], [[Helmets]], [[Hits to Kill]]
 
 # Summary
 
-A free, community-run GraphQL API serving current item stats from the game. Send a POST with a JSON body `{"query": "..."}`; no key is needed. This wiki takes its numbers from here rather than copying them, because ammo and armor stats change with patches.
+tarkov.dev is the community's main source of live item stats. It has two doors:
+- **The data cache** (`json.tarkov.dev/regular/items`), which the tarkov.dev website itself loads. `tools/build_data.py` reads it to build the [[Ammo]], [[Armor Plates]], [[Body Armor]] and [[Helmets]] tables. `regular` is the PvP game mode; `pve` also exists.
+- **The GraphQL API** (`api.tarkov.dev/graphql`). On 2026-12-10 and 12-11 it returned `GraphQL server unavailable`, while the cache stayed up.
 
-> [!warning] Not yet verified live
-> On 2026-12-10 and 12-11 every query returned `GraphQL server unavailable. Try again later.` The field names below come from the schema file, and the example query has not yet been run against the live server.
+Item names in the cache are locale keys, such as `<id> Name`. The script resolves them through `items_en`, the same way the website does: its `api-request.mjs` fetches `<path>_<lang>`.
 
-# Fields that matter
+# What it provides
 
-| Type | Fields |
+| Item kind (`propertiesType`) | Fields the models use |
 |---|---|
-| `Ammo` | `damage`, `penetrationPower`, `penetrationPowerDeviation`, `armorDamage` (a percent), `fragmentationChance`, `ricochetChance`, `projectileCount`, `initialSpeed`, `caliber` |
-| `ItemPropertiesArmor`, `ItemPropertiesChestRig`, `ItemPropertiesHelmet` | `class`, `durability`, `material { destructibility }`, `bluntThroughput`, `zones`, `armorType`, `armorSlots` |
-| `ItemArmorSlotLocked` | built-in armor: `class`, `durability`, `material`, `bluntThroughput`, `zones` |
-| `ItemArmorSlotOpen` | a plate slot: `zones`, `allowedPlates` |
-| `HealthPart` | `bodyPart`, `max` |
+| `ItemPropertiesAmmo` | `damage`, `penetrationPower`, `penetrationPowerDeviation`, `armorDamage` (a percent), `fragmentationChance`, `ricochetChance`, `projectileCount`, `initialSpeed`, `caliber` |
+| `ItemPropertiesArmor`, `ItemPropertiesChestRig` | `class`, `durability`, `zones`, and `armorSlots`: built-in soft armor (its own `class`, `durability`, `armorMaterial`, `bluntThroughput`, `zones`) or plate slots (`allowedPlates`) |
+| `ItemPropertiesArmorAttachment` | plates (type `armorPlate`) and face shields (type `glasses`): `class`, `durability`, `material`, `bluntThroughput`, `zones`, `ricochetX/Y/Z` |
+| `ItemPropertiesHelmet` | per-part `armorSlots` with `class`, `durability`, `armorMaterial`, `bluntThroughput`, `zones`, `ricochetX/Y/Z` |
+| `armorMaterials` (top level) | `destructibility` per material |
 
-- Both `ammo` and `items` take `gameMode` (PvP or PvE stats), `lang`, `limit` and `offset`.
-- `items` filters by `type`. The armor-related types are `armor`, `armorPlate`, `helmet` and `rig`.
-- Unverified: whether `bluntThroughput` is a fraction or a percent. Check one known item first.
+> [!note] Settled by the live data
+> - **`bluntThroughput` is a fraction** (for example 0.2376), not a percent.
+> - **Material destructibility as of 2026-12-11:** aramid 0.1875, UHMWPE 0.3375, combined 0.375, titan 0.4125, aluminium 0.45, armored steel 0.525, **ceramic 0.6**, glass 0.6. All match Gunsmith's hard-coded table except ceramic, which Gunsmith has at 0.55 ([[TarkovGunsmith Ballistics Engine]]).
 
-# Example query
-
-```graphql
-{
-  ammo(lang: en) {
-    item { shortName }
-    caliber damage penetrationPower armorDamage fragmentationChance projectileCount
-  }
-}
-```
+> [!quote] Cross-checked
+> Ammo stats match eftarkov.com exactly on all 192 rounds both sites list ([[eftarkov.com]]).

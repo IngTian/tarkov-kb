@@ -1,0 +1,82 @@
+{
+ "Aluminium": {
+  "id": "Aluminium",
+  "name": "MatAluminium",
+  "destructibility": 0.45,
+  "explosionDestructibility": 0.45,
+  "maxRepairDegradation": 0.1,
+  "maxRepairKitDegradation": 0.09,
+  "minRepairDegradation": 0.06,
+  "minRepairKitDegradation": 0.055
+ },
+ "Aramid": {
+  "id": "Aramid",
+  "name": "MatAramid",
+  "destructibility": 0.1875,
+  "explosionDestructibility": 0.15,
+  "maxRepairDegradation": 0.07,
+  "maxRepairKitDegradation": 0.065,
+  "minRepairDegradation": 0.03,
+  "minRepairKitDegradation": 0.025
+ },
+ "ArmoredSteel": {
+  "id": "ArmoredSteel",
+  "name": "MatArmoredSteel",
+  "destructibility": 0.525,
+  "explosionDestructibility": 0.45,
+  "maxRepairDegradation": 0.03,
+  "maxRepairKitDegradation": 0.025,
+  "minRepairDegradation": 0.01,
+  "minRepairKitDegradation": 0.005
+ },
+ "Ceramic": {
+  "id": "Ceramic",
+  "name": "MatCeramic",
+  "destructibility": 0.6,
+  "explosionDestructibility": 0.525,
+  "maxRepairDegradation": 0.22,
+  "maxRepairKitDegradation": 0.2,
+  "minRepairDegradation": 0.17,
+  "minRepairKitDegradation": 0.155
+ },
+ "Combined": {
+  "id": "Combined",
+  "name": "MatCombined",
+  "destructibility": 0.375,
+  "explosionDestructibility": 0.2,
+  "maxRepairDegradation": 0.15,
+  "maxRepairKitDegradation": 0.14,
+  "minRepairDegradation": 0.1,
+  "minRepairKitDegradation": 0.09
+ },
+ "Glass": {
+  "id": "Glass",
+  "name": "MatGlass",
+  "destructibility": 0.6,
+  "explosionDestructibility": 0.6,
+  "maxRepairDegradation": 0.42,
+  "maxRepairKitDegradation": 0.38,
+  "minRepairDegradation": 0.23,
+  "minRepairKitDegradation": 0.21
+ },
+ "Titan": {
+  "id": "Titan",
+  "name": "MatTitan",
+  "destructibility": 0.4125,
+  "explosionDestructibility": 0.375,
+  "maxRepairDegradation": 0.1,
+  "maxRepairKitDegradation": 0.09,
+  "minRepairDegradation": 0.06,
+  "minRepairKitDegradation": 0.055
+ },
+ "UHMWPE": {
+  "id": "UHMWPE",
+  "name": "MatUHMWPE",
+  "destructibility": 0.3375,
+  "explosionDestructibility": 0.3,
+  "maxRepairDegradation": 0.03,
+  "maxRepairKitDegradation": 0.025,
+  "minRepairDegradation": 0.01,
+  "minRepairKitDegradation": 0.005
+ }
+}

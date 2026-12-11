@@ -38,4 +38,4 @@ It uses these health values: thorax 85, head 35, legs 65 each, and a pool of 375
 > `GetLegMetaHTK` writes `ammo.Damage * 1 - frag_chance`, which computes damage − frag chance where damage × (1 − frag chance) is meant. The effect on the result is small.
 
 > [!warning] 5. Hard-coded destructibility
-> `GetDestructabilityFromMaterial` hard-codes values per material, for example aramid 0.1875 and ceramic 0.55. The [[tarkov.dev API]] serves the live value; use that. Whether the two match is unchecked, because the API was down on 2026-12-10.
+> `GetDestructabilityFromMaterial` hard-codes a value per material. Checked against the live [[tarkov.dev API]] data on 2026-12-11, seven of the eight match. The exception is ceramic: Gunsmith has 0.55, live data has 0.6. Use the live value.

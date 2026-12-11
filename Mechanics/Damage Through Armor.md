@@ -53,6 +53,6 @@ Since 0.14 many vests and rigs carry a hard **plate over soft armor**. A hit on 
 > [!warning] Sources disagree on plate blunt damage
 > Gunsmith's newer engine gives a plate block zero body damage. An older Gunsmith function passes on 0.6 × the plate's blunt throughput when soft armor sits behind it. This wiki follows the newer engine.
 
-> [!warning] Check before relying on
-> - Whether the API's `bluntThroughput` is a fraction or a percent. Gunsmith treats it both ways.
-> - Which zones carry which layers. Zones differ by item and have changed between patches, so read the item's `zones` and `armorSlots` from the [[tarkov.dev API]], never from memory.
+> [!note] Units and zones
+> - `bluntThroughput` is a fraction, for example 0.33 for most aramid soft armor. That's confirmed in the live data ([[tarkov.dev API]]).
+> - Which zones carry which layers differs by item and has changed between patches. Read it from [[Body Armor]], which is generated from live data, never from memory.
