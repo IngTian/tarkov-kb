@@ -6,7 +6,7 @@ The aim is to let you ask "which ammo should I run against a class 5 plate carri
 
 ## Read it
 
-Open the folder as an Obsidian vault and start at **`Start Here.md`**. When Obsidian asks whether to trust the vault's plugins, say yes: the only plugin is Minimal Theme Settings, which sets the look.
+Open the folder as an Obsidian vault and start at **`Start Here.md`**. When Obsidian asks whether to trust the vault's plugins, say yes. There are two: Minimal Theme Settings, which sets the look, and Latex Suite, which gives math-typing shortcuts when you edit (type `mk` for inline math, `dm` for a display equation).
 
 Each mechanic page has:
 - a plain-words summary and a one-line takeaway;
@@ -61,6 +61,6 @@ Corrections and new sources are welcome. Follow `AGENTS.md`:
 
 ## License
 
-MIT, see `LICENSE`. The bundled theme and plugin keep their own MIT licences.
+MIT, see `LICENSE`. The bundled theme and plugins keep their own MIT licences.
 
 This is a fan project. It is not affiliated with or endorsed by Battlestate Games, and Escape from Tarkov is their trademark.

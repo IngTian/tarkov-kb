@@ -3,3 +3,4 @@ __pycache__/
 .obsidian/workspace*.json
 .obsidian/backlink.json
 .trash/
+scratch/

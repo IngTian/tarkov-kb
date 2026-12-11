@@ -1,0 +1,1 @@
+*Proof.*  <span class="qed"></span>

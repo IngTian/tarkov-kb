@@ -1,0 +1,2 @@
+> [!corollary] 
+> 

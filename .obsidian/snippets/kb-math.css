@@ -1,0 +1,68 @@
+/* Math statements and proof markers, for derivation pages.
+ *
+ * The tinted background comes from the generic .callout rule in
+ * kb-callouts.css; each type here only sets its colour and icon. Without a
+ * block here a custom type gets no background (see kb-callouts.css).
+ */
+
+/* Axiom: assumed, not derived. Use it for a model's assumptions. */
+.callout[data-callout="axiom"] {
+  --callout-color: 180, 120, 90;
+  --callout-icon: lucide-anchor;
+}
+
+.callout[data-callout="definition"] {
+  --callout-color: 100, 115, 140;
+  --callout-icon: lucide-book-open;
+}
+
+.callout[data-callout="theorem"] {
+  --callout-color: 90, 130, 200;
+  --callout-icon: lucide-sparkles;
+}
+
+.callout[data-callout="lemma"] {
+  --callout-color: 100, 160, 180;
+  --callout-icon: lucide-link;
+}
+
+.callout[data-callout="proposition"] {
+  --callout-color: 130, 110, 180;
+  --callout-icon: lucide-lightbulb;
+}
+
+.callout[data-callout="corollary"] {
+  --callout-color: 110, 170, 130;
+  --callout-icon: lucide-corner-down-right;
+}
+
+.callout[data-callout="property"] {
+  --callout-color: 170, 140, 100;
+  --callout-icon: lucide-tag;
+}
+
+.callout[data-callout="remark"] {
+  --callout-color: 130, 130, 140;
+  --callout-icon: lucide-pencil;
+}
+
+/* End-of-block markers. End the block with a span of the matching class,
+ * e.g. <span class="qed"></span> at the end of a *Proof.* paragraph.
+ *   .qed     ∎  end of a proof
+ *   .qef     □  end of a solution or construction
+ *   .remark  ♦  end of a remark or comment
+ */
+.qed::after {
+  content: "∎";
+  float: right;
+}
+
+.qef::after {
+  content: "□";
+  float: right;
+}
+
+.remark::after {
+  content: "♦";
+  float: right;
+}

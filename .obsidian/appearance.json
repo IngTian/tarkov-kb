@@ -6,7 +6,8 @@
   "enabledCssSnippets": [
     "kb-accent",
     "kb-callouts",
-    "kb-tables"
+    "kb-tables",
+    "kb-math"
   ],
   "theme": "system",
   "baseFontSize": 17,

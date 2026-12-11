@@ -17,7 +17,7 @@ A knowledge base on Escape from Tarkov mechanics, written and maintained by LLM 
 - `Mechanics/`: one page per mechanic or how-to, as one current account resting on the source pages.
 - `Sources/`: one page per source: an official patch note, a community engine, an API schema. It says what the source is, where to find it (a permalink or commit hash), what it says, and where it disagrees with other sources.
 - `Log.md`: the append-only history.
-- `_templates/`: page templates (`Mechanic.md`, `Source.md`) and callout inserts, used with Obsidian's core Templates plugin.
+- `_templates/`: page templates (`Mechanic.md`, `Source.md`), callout inserts, and math statements for derivations (`Axiom`, `Definition`, `Theorem`, `Lemma`, `Proposition`, `Corollary`, `Property`, `Proof`, `Solution`, `Remark`, `Comment`), used with Obsidian's core Templates plugin. Their styles are in `.obsidian/snippets/kb-math.css`.
 - `tools/ballistics.py`: the formulas on the mechanic pages. `tools/combat.py`: shot-by-shot fights (accuracy, ricochet, armor stacks per zone, limb spreading, time to kill). `tools/build_data.py`: regenerates `db/` and `Data/` from live data. Standard library only; running `ballistics.py` or `combat.py` runs its self-checks.
 - `Data/` (generated tables) and `db/` (the same data as CSV and JSON for code). Never edit them by hand; rerun `tools/build_data.py`. The exception is `Data/Bots.md`, kept by hand from the SPT database (CC BY-NC-SA: restate numbers, never copy its files).
 - `.obsidian/`: the shared look. Minimal theme, Minimal Settings, and the `kb-callouts` and `kb-tables` snippets.
