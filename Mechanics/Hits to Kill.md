@@ -1,5 +1,5 @@
 > [!info]
-> **Type:** How-to · **Updated:** 2026-12-11 · **Game version:** 1.0
+> **Type:** How-to · **Updated:** 2026-12-11 · **Game version:** 1.3.5
 > **Tags:** #Type/HowTo #Topic/Loadout
 > **Depends On:** [[Penetration Chance]], [[Armor Durability Damage]], [[Damage Through Armor]], [[Body Hit Zones]]
 > **Sources:** [[TarkovGunsmith Ballistics Engine]], [[tarkov.dev API]]

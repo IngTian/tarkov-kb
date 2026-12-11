@@ -19,7 +19,7 @@ A knowledge base on Escape from Tarkov mechanics, written and maintained by LLM 
 - `Log.md`: the append-only history.
 - `_templates/`: page templates (`Mechanic.md`, `Source.md`) and callout inserts, used with Obsidian's core Templates plugin.
 - `tools/ballistics.py`: the formulas on the mechanic pages. `tools/combat.py`: shot-by-shot fights (accuracy, ricochet, armor stacks per zone, limb spreading, time to kill). `tools/build_data.py`: regenerates `db/` and `Data/` from live data. Standard library only; running `ballistics.py` or `combat.py` runs its self-checks.
-- `Data/` (generated tables) and `db/` (the same data as CSV and JSON for code). Never edit them by hand; rerun `tools/build_data.py`.
+- `Data/` (generated tables) and `db/` (the same data as CSV and JSON for code). Never edit them by hand; rerun `tools/build_data.py`. The exception is `Data/Bots.md`, kept by hand from the SPT database (CC BY-NC-SA: restate numbers, never copy its files).
 - `.obsidian/`: the shared look. Minimal theme, Minimal Settings, and the `kb-callouts` and `kb-tables` snippets.
 
 ## Pages

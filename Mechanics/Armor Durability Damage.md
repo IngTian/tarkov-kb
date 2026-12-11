@@ -1,5 +1,5 @@
 > [!info]
-> **Type:** Mechanic · **Updated:** 2026-12-11 · **Game version:** 1.0
+> **Type:** Mechanic · **Updated:** 2026-12-11 · **Game version:** 1.3.5
 > **Tags:** #Type/Mechanic #Topic/Ballistics
 > **Depends On:** [[Penetration Chance]]
 > **Sources:** [[TarkovGunsmith Ballistics Engine]], [[tarkov.dev API]]

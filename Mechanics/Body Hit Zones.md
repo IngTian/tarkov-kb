@@ -1,8 +1,9 @@
 > [!info]
-> **Type:** Mechanic · **Updated:** 2026-12-11 · **Game version:** 1.0
+> **Type:** Mechanic · **Updated:** 2026-12-11 · **Game version:** 1.3.5
 > **Tags:** #Type/Mechanic #Topic/Health
-> **Sources:** [[BSG Patch 0.14.6.0]], [[TarkovGunsmith Ballistics Engine]], [[tarkov.dev API]]
-> **Code:** `kill_curve` (`hp` argument), fragmentation in `hit`, in `tools/ballistics.py`
+> **Sources:** [[SPT Database]], [[BSG Patch 0.14.6.0]], [[TarkovGunsmith Ballistics Engine]], [[tarkov.dev API]]
+> **Code:** `PLAYER_HP`, `BOT_HP`, `OVER_DAMAGE`, `Target.apply` in `tools/combat.py`
+> **Data:** [[Bots]] (boss and AI health)
 
 # Summary
 
@@ -16,17 +17,28 @@ Since 0.14.6.0, limb and head hitboxes also have a penetration threshold of 20: 
 # Values
 
 > [!formula] Health per part
-> | Part | HP | Source |
-> |---|---|---|
-> | Head | 35 | Gunsmith |
-> | Thorax | 85 | Gunsmith |
-> | Stomach | 70 | unverified |
-> | Each arm | 60 | unverified |
-> | Each leg | 65 | Gunsmith |
-> | Total | 440 | inferred: Gunsmith's pool of 375 with one leg gone, plus that leg's 65 |
+> | Part | HP |
+> |---|---|
+> | Head | 35 |
+> | Thorax | 85 |
+> | Stomach | 70 |
+> | Each arm | 60 |
+> | Each leg | 65 |
+> | Total | 440 |
+>
+> From the game's own settings (`globals.json` in the [[SPT Database]]); Gunsmith agrees. Bosses and AI have far more: Tagilla has 1,220 ([[Bots]]).
 
-> [!formula] Damage to a blacked-out limb
-> A blacked-out leg passes on **0.7** of further damage. Gunsmith's comments say this used to be 1.0. The factors for arms and stomach aren't in any source here yet.
+> [!formula] Damage to a blacked-out part
+> Damage to a part already at 0, and damage beyond what took it to 0, is spread evenly over every part still alive, multiplied by a factor $m$:
+> $$\text{each living part loses } \frac{\text{damage} \times m}{\text{number of living parts}}$$
+>
+> | Part hit | Source factor | Received factor | Effective $m$ |
+> |---|---|---|---|
+> | Arm | 0.7 | 0.7 | **0.49** |
+> | Stomach | 1.5 | 0.7 | **1.05** |
+> | Leg | 1.0 | 0.7 | **0.70** |
+>
+> The game data has both columns (`HandsOverdamage` / `StomachOverdamage` / `LegsOverdamage`, and every part's `OverDamageReceivedMultiplier`). Inference: the effective factor is their product. That reading matches Gunsmith's 0.7 for legs, which its comments say used to be 1.0, and the patch note that cut this damage by 30%. Player guides list the source column alone.
 
 > [!formula] Fragmentation
 > Only when the round's penetration is at least 20: with probability `fragmentationChance`, the hit deals 1.5 × damage.
@@ -42,8 +54,8 @@ Since 0.14.6.0, limb and head hitboxes also have a penetration threshold of 20: 
 
 # Caveats
 
-> [!warning] Unverified values
-> The stomach and arm HP come from general player knowledge, not a source page. The API's `HealthPart { bodyPart max }` settles them once it is back up.
+> [!warning] One inference left
+> How the two damage-spreading factors combine isn't documented anywhere. The product is the reading that fits every other source. If it's wrong, the source column alone would make blacked-out parts pass on more damage (arms 0.7, stomach 1.5, legs 1.0).
 
 > [!note] A modeling choice
 > `hit` applies fragmentation to every hit that reaches the body. Gunsmith uses it only in its leg calculation.

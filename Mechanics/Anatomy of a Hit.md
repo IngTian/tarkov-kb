@@ -1,5 +1,5 @@
 > [!info]
-> **Type:** Explainer · **Updated:** 2026-12-11 · **Game version:** 1.0
+> **Type:** Explainer · **Updated:** 2026-12-11 · **Game version:** 1.3.5
 > **Tags:** #Type/Explainer #Topic/Ballistics
 > **Depends On:** [[Penetration Chance]], [[Armor Durability Damage]], [[Damage Through Armor]], [[Body Hit Zones]]
 > **Sources:** [[TarkovGunsmith Ballistics Engine]], [[BSG Patch 0.14.6.0]], [[tarkov.dev API]]
@@ -102,11 +102,11 @@ The damage lands on the part that was hit. The body has seven parts with their o
 > [!formula] Spreading from a blacked-out part
 > $$\text{each living part loses}\ \frac{\text{damage} \times m_{\text{part}}}{\text{number of living parts}}$$
 
-> [!example] A blacked-out arm hit for 60, with $m = 0.7$ and six parts alive
-> Each living part, the thorax and head included, loses $60 \times 0.7 / 6 = 7$.
+> [!example] A blacked-out arm hit for 60, six parts alive
+> The effective factor for an arm is $m = 0.7 \times 0.7 = 0.49$, so each living part, the thorax and head included, loses $60 \times 0.49 / 6 = 4.9$.
 
-> [!warning] Factors pending verification
-> The model currently uses arms 0.7, stomach 1.5 and legs 1.0, from player guides. Gunsmith uses 0.7 for legs. These will be replaced with the values from the game's own data (`globals.json`) once they're checked ([[Body Hit Zones]]).
+> [!note] Where the factors come from
+> The game's own settings give each part a source factor (arms 0.7, stomach 1.5, legs 1.0) and a received factor of 0.7 on every part. The effective factor is their product: arms 0.49, stomach 1.05, legs 0.70. That the two multiply is an inference, explained in [[Body Hit Zones]].
 
 # 9. Death check
 

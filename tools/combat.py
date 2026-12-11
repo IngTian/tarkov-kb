@@ -19,8 +19,20 @@ DB = pathlib.Path(__file__).resolve().parent.parent / "db"
 PARTS = ("head", "thorax", "stomach", "left_arm", "right_arm", "left_leg", "right_leg")
 VITAL = ("head", "thorax")
 PLAYER_HP = {"head": 35, "thorax": 85, "stomach": 70, "left_arm": 60, "right_arm": 60, "left_leg": 65, "right_leg": 65}
-# Share of damage to a blacked-out part that is passed on (spread evenly over the parts still alive).
-OVER_DAMAGE = {"stomach": 1.5, "left_arm": 0.7, "right_arm": 0.7, "left_leg": 1.0, "right_leg": 1.0}
+# Bot health per part (SPT database, CC BY-NC-SA 4.0, restated; Tagilla matches tarkov.dev's live data).
+BOT_HP = {
+    "tagilla": {"head": 100, "thorax": 320, "stomach": 260, "left_arm": 130, "right_arm": 130, "left_leg": 140, "right_leg": 140},
+    "killa": {"head": 70, "thorax": 210, "stomach": 170, "left_arm": 100, "right_arm": 100, "left_leg": 120, "right_leg": 120},
+    "pmc": dict(PLAYER_HP),
+    "rogue": {"head": 35, "thorax": 180, "stomach": 130, "left_arm": 105, "right_arm": 105, "left_leg": 110, "right_leg": 110},
+    "raider": {"head": 35, "thorax": 160, "stomach": 130, "left_arm": 100, "right_arm": 100, "left_leg": 110, "right_leg": 110},
+}
+# Share of damage to a blacked-out part that is passed on, spread evenly over the parts still alive.
+# globals.json: HandsOverdamage 0.7, StomachOverdamage 1.5, LegsOverdamage 1.0, and every part's
+# OverDamageReceivedMultiplier 0.7. Inference: the effective factor is the product (see Body Hit Zones).
+RECEIVED = 0.7
+OVER_DAMAGE = {"stomach": 1.5 * RECEIVED, "left_arm": 0.7 * RECEIVED, "right_arm": 0.7 * RECEIVED,
+               "left_leg": 1.0 * RECEIVED, "right_leg": 1.0 * RECEIVED}
 
 
 @dataclass
@@ -139,25 +151,35 @@ class Shooter:
     ammo: Ammo
     rpm: float                # rounds per minute actually fired (semi-auto: your trigger rate)
     accuracy: dict            # part -> P(a shot hits that part); the remainder misses
-    first_shot_s: float = 0.0 # time before the first shot (reaction, aiming)
+    first_shot_s: object = 0.0  # seconds before the first shot: a number, or a function of rng (bots' delays)
+    forced_misses: int = 0    # opening shots that always miss (bots' deliberate "bad shots")
+    mag_size: int = 0         # 0 = never reload
+    reload_s: float = 0.0
     use_ammo_ricochet: bool = True
 
+    def shot_time(self, n, rng_start):
+        """Time of the n-th trigger pull (1-based), given the sampled start time."""
+        reloads = (n - 1) // self.mag_size if self.mag_size else 0
+        return rng_start + (n - 1) * 60 / self.rpm + reloads * self.reload_s
 
-def shoot(target, shooter, rng):
-    """Resolve one trigger pull against `target` (mutated). Returns a short outcome label."""
-    r, acc = rng.random(), 0.0
-    part = None
-    for p, prob in shooter.accuracy.items():
-        acc += prob
-        if r < acc:
-            part = p
-            break
-    if part is None:
+
+def shoot(target, shooter, rng, n=1):
+    """Resolve the n-th trigger pull against `target` (mutated). Returns a short outcome label."""
+    if n <= shooter.forced_misses:
         return "miss"
-    zs = [z for z in target.zones if z.part == part]
-    z = rng.choices(zs, weights=[z.share for z in zs])[0] if zs else Zone(part, 1.0)
     a = shooter.ammo
-    for _ in range(a.projectiles):
+    part = None
+    for _ in range(a.projectiles):  # each buckshot pellet rolls its own hit and spot
+        r, acc, part = rng.random(), 0.0, None
+        for p, prob in shooter.accuracy.items():
+            acc += prob
+            if r < acc:
+                part = p
+                break
+        if part is None:
+            continue
+        zs = [z for z in target.zones if z.part == part]
+        z = rng.choices(zs, weights=[z.share for z in zs])[0] if zs else Zone(part, 1.0)
         damage, pen = a.damage, a.pen
         outer = z.layers[0] if z.layers else None
         if outer and outer.ricochet and outer.durability > 0:
@@ -181,23 +203,43 @@ def shoot(target, shooter, rng):
             if a.pen >= 20 and rng.random() < a.frag_chance:
                 damage *= 1.5
         target.apply(part, damage)
-    return part
+    return part or "miss"
 
 
 def time_to_kill(target, shooter, trials=10000, max_shots=200, seed=0):
     """Monte Carlo: list of times (seconds) to kill, None where the target survived max_shots."""
     rng = random.Random(seed)
-    out = []
+    return [_one_fight(target, shooter, rng, max_shots) for _ in range(trials)]
+
+
+def _one_fight(target, shooter, rng, max_shots):
+    start = shooter.first_shot_s(rng) if callable(shooter.first_shot_s) else shooter.first_shot_s
+    t = target.copy()
+    for n in range(1, max_shots + 1):
+        shoot(t, shooter, rng, n)
+        if t.dead():
+            return shooter.shot_time(n, start)
+    return None
+
+
+def duel(us, our_gun, them, their_gun, trials=10000, max_shots=300, seed=0):
+    """P(we kill them first), P(they kill us first), P(neither): independent fights, compared on time.
+
+    us / them are Targets (our body and kit, theirs); our_gun shoots at them, their_gun at us.
+    Inference: treats the two fights as independent (no flinch, no one stopping to heal or hide).
+    """
+    rng = random.Random(seed)
+    win = lose = 0
     for _ in range(trials):
-        t = target.copy()
-        for n in range(1, max_shots + 1):
-            shoot(t, shooter, rng)
-            if t.dead():
-                out.append(shooter.first_shot_s + (n - 1) * 60 / shooter.rpm)
-                break
-        else:
-            out.append(None)
-    return out
+        a = _one_fight(them, our_gun, rng, max_shots)
+        b = _one_fight(us, their_gun, rng, max_shots)
+        if a is not None and (b is None or a < b):
+            win += 1
+        elif b is not None and (a is None or b < a):
+            lose += 1
+        elif a is not None:
+            win, lose = win + 0.5, lose + 0.5  # same instant
+    return {"win": win / trials, "lose": lose / trials, "neither": 1 - (win + lose) / trials}
 
 
 def summarize(times):
@@ -220,11 +262,19 @@ if __name__ == "__main__":
     t.apply("left_arm", 60)
     assert t.hp["left_arm"] == 0
     t.apply("left_arm", 60)
-    assert abs(t.hp["thorax"] - (85 - 60 * 0.7 / 6)) < 1e-9
+    assert abs(t.hp["thorax"] - (85 - 60 * 0.49 / 6)) < 1e-9
     # unarmored thorax, 100 damage: one shot, at t = first_shot_s
     gun = Shooter(Ammo("test", 100, 30, 50), rpm=600, accuracy={"thorax": 1.0}, first_shot_s=0.25)
     assert summarize(time_to_kill(Target(dict(PLAYER_HP), []), gun, trials=50)) == \
         {"p_kill": 1.0, "p10": 0.25, "median": 0.25, "p90": 0.25}
+    # forced misses, reloads: 1 forced miss, then one-shot kills; 10 rpm -> second pull at 6 s
+    slow = Shooter(Ammo("test", 100, 30, 50), rpm=10, accuracy={"thorax": 1.0}, forced_misses=1)
+    assert summarize(time_to_kill(Target(dict(PLAYER_HP), []), slow, trials=20))["median"] == 6.0
+    assert Shooter(Ammo("t", 1, 1, 1), rpm=600, accuracy={}, mag_size=30, reload_s=3).shot_time(31, 0) == 6.0
+    # duel: a guaranteed one-shot at 0.1 s beats one at 0.2 s
+    fast = replace(gun, first_shot_s=0.1)
+    assert duel(Target(dict(PLAYER_HP), []), replace(gun, first_shot_s=0.2), Target(dict(PLAYER_HP), []), fast,
+                trials=20)["lose"] == 1.0
     # real data loads
     assert load_ammo("5.56x45mm M855A1").pen > 0 and load_armor("Altyn assault helmet (Olive Drab)", "Helmet_top").ricochet
     print("ok")

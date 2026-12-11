@@ -21,3 +21,8 @@
 - Added [[Anatomy of a Hit]], the main explainer: one M855A1 round into a 6B13 M with a Granit 4 plate, in nine steps from accuracy to the death check, every number computed and hand-checked.
 - Added `tools/combat.py`: accuracy profiles, armor stacks per spot, helmet ricochet (the angle curve from the data, with cos²z for grazing hits), limb damage spreading, and a Monte Carlo time to kill.
 - Ricochet's formula and the blacked-out-limb factors are marked as unverified until better sources are found.
+
+## [2026-12-11] ingest | bots, time to kill, and the duel
+- Ingested the SPT database (the 0.16.9 project and a 1.3.5 fork) and the community's reading of the decompiled bot-aiming code, cross-checked against SAIN. Added [[How Bots Shoot]], [[Bots]], [[SPT Database]] and [[Bot AI Code]].
+- Added [[Time to Kill]]: you against Tagilla, Tagilla against you, and P(win). Added `duel`, bot health, deliberate misses, random first-shot delays, reloads and per-pellet buckshot to `tools/combat.py`.
+- Corrections: the live game is 1.3.5, not 1.0, so every page was relabelled. The blacked-out-part factors now come from the game data (source × received 0.7, an inference), which raised M855's median rounds to kill Tagilla from 70 to 77.
