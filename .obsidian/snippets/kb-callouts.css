@@ -1,0 +1,59 @@
+/* Callouts used by the wiki pages.
+ *
+ * Obsidian derives a callout's background from --callout-color, but only for
+ * its built-in types, and Minimal sets no callout background at all. So every
+ * callout gets an explicit tinted background here, and every type the wiki
+ * uses gets its own block below: without one, the generic rule's
+ * rgba(var(--callout-color), a) is invalid and the background disappears.
+ */
+.callout {
+  background-color: rgba(var(--callout-color), 0.10);
+  border: var(--callout-border-width, 1px) solid rgba(var(--callout-color), 0.30);
+  border-radius: 6px;
+}
+
+.theme-dark .callout {
+  background-color: rgba(var(--callout-color), 0.16);
+}
+
+/* Info: the brief at the top of every page */
+.callout[data-callout="info"] {
+  --callout-color: 100, 140, 200;
+  --callout-icon: lucide-info;
+}
+
+/* Abstract: the one-line takeaway */
+.callout[data-callout="abstract"] {
+  --callout-color: 140, 110, 170;
+  --callout-icon: lucide-target;
+}
+
+/* Formula: the mechanic itself */
+.callout[data-callout="formula"] {
+  --callout-color: 90, 130, 200;
+  --callout-icon: lucide-sigma;
+}
+
+/* Example: a worked instance with numbers */
+.callout[data-callout="example"] {
+  --callout-color: 90, 170, 110;
+  --callout-icon: lucide-flask-conical;
+}
+
+/* Warning: sources disagree, a value is unverified, or a model limit */
+.callout[data-callout="warning"] {
+  --callout-color: 205, 115, 75;
+  --callout-icon: lucide-alert-triangle;
+}
+
+/* Note: an aside */
+.callout[data-callout="note"] {
+  --callout-color: 115, 145, 170;
+  --callout-icon: lucide-sticky-note;
+}
+
+/* Quote: what a source says, in translation or paraphrase */
+.callout[data-callout="quote"] {
+  --callout-color: 130, 130, 140;
+  --callout-icon: lucide-quote;
+}

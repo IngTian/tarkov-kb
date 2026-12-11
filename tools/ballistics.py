@@ -1,6 +1,6 @@
 """Reference ballistics model for Escape from Tarkov.
 
-Every formula here is documented, with its source and caveats, in wiki/concepts/.
+Every formula here is documented, with its source and caveats, in Mechanics/.
 This file only implements them, so agents compute the same way every time.
 Standard library only. Run `python3 tools/ballistics.py` for the self-checks.
 

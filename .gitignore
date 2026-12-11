@@ -1,3 +1,5 @@
-.obsidian/
 .DS_Store
 __pycache__/
+.obsidian/workspace*.json
+.obsidian/backlink.json
+.trash/

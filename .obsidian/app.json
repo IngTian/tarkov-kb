@@ -1,0 +1,10 @@
+{
+  "alwaysUpdateLinks": true,
+  "foldHeading": true,
+  "showUnsupportedFiles": false,
+  "userIgnoreFilters": [
+    "/(^|\\/)_[^/]*(\\/|$)/",
+    "/(^|\\/)\\.[^/]*(\\/|$)/",
+    "/(^|\\/)CLAUDE\\.md$/"
+  ]
+}

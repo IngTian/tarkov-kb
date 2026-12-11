@@ -1,0 +1,14 @@
+{
+  "accentColor": "#0d1321",
+  "cssTheme": "Minimal",
+  "textFontFamily": "Times New Roman",
+  "translucency": true,
+  "enabledCssSnippets": [
+    "kb-callouts",
+    "kb-tables"
+  ],
+  "theme": "system",
+  "baseFontSize": 17,
+  "showViewHeader": true,
+  "showRibbon": false
+}

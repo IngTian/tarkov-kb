@@ -13,35 +13,39 @@ A knowledge base on Escape from Tarkov mechanics, written and maintained by LLM 
 
 ## Layout
 
-- `wiki/sources/`: one page per source: an official patch note, a community engine, an API schema, a test video. It says what the source is, where to find it (a permalink or commit hash), what it says, and where it disagrees with other sources.
-- `wiki/concepts/`: one page per mechanic or how-to, as one current account resting on the source pages.
-- `wiki/index.md` lists every page; `wiki/overview.md` maps what's covered and what's missing; `wiki/log.md` is the append-only history.
-- `tools/ballistics.py`: the reference implementation of the formulas on the concept pages. It uses only the standard library, and `python3 tools/ballistics.py` runs its self-checks.
+- `Start Here.md`: the landing page. A plain-words overview, the reading order, the table of every page, and what isn't covered yet. Every new page gets a row here.
+- `Mechanics/`: one page per mechanic or how-to, as one current account resting on the source pages.
+- `Sources/`: one page per source: an official patch note, a community engine, an API schema. It says what the source is, where to find it (a permalink or commit hash), what it says, and where it disagrees with other sources.
+- `Log.md`: the append-only history.
+- `_templates/`: page templates (`Mechanic.md`, `Source.md`) and callout inserts, used with Obsidian's core Templates plugin.
+- `tools/ballistics.py`: the reference implementation of the formulas on the mechanic pages. Standard library only; `python3 tools/ballistics.py` runs its self-checks.
+- `.obsidian/`: the shared look. Minimal theme, Minimal Settings, and the `kb-callouts` and `kb-tables` snippets.
 
 ## Pages
 
-Filenames are kebab-case `.md`, and the filename is the page id. Every page starts with frontmatter:
+Pages are read by people as much as by agents, so they're written to be read top to bottom.
 
-```yaml
----
-type: source | concept
-tags: [kebab-case, ...]
-date: 2026-12-10       # source pages: the source's own date
-updated: 2026-12-10    # concept pages: last substantive change
----
-```
-
-After the frontmatter come a `# Title`, a one-sentence lead, the body, and a `## Sources` section linking the source pages the page rests on. Cross-reference with `[[slug]]` wikilinks. Write math in LaTeX (`$...$`), which Obsidian renders.
+- **Names:** Title Case filenames with spaces. The filename is the page title, so links read as `[[Penetration Chance]]`.
+- **Brief:** every page opens with an `> [!info]` callout holding Type, Updated (or Date and Read for sources), Game version, Tags (`#Type/...`, `#Topic/...`), Depends On, Sources or Used by, and Code. Copy the shape from `_templates/`.
+- **Mechanic pages** have these sections, in order:
+  1. `# Summary`: plain words, before any formula, ending with an `> [!abstract] In one line` takeaway.
+  2. `# Formula`: one `> [!formula]` callout per formula, with LaTeX in `$...$`.
+  3. `# Worked example`: an `> [!example]` callout with numbers computed by `tools/ballistics.py`. Label made-up items "Illustrative".
+  4. `# Caveats`: `> [!warning]` for disagreements, unverified values and model limits, `> [!note]` for asides.
+- **Source pages:** `# Summary`, `# What it says` (`> [!quote]`, paraphrased or translated), and the disagreements as `> [!warning]` callouts.
+- **Callout types** are info, abstract, formula, example, warning, note and quote, each styled in `.obsidian/snippets/kb-callouts.css`. A new type needs its own block there, or it renders without a background.
+- **Tables:** inside `$...$` in a table, write `\lvert` and `\vert`, not `|`, which splits the cell.
 
 ### Claims
 
 Game mechanics are mostly reverse-engineered, and every patch can change them. A page is worth reading only while its claims are true, so:
 
-- Trace every non-obvious claim to a source page. Mark your own reasoning as "Inference: …".
-- Rank evidence as official patch notes > tested community code or data > player lore. Say which kind each claim rests on.
+- Trace every non-obvious claim to a source page. Mark your own reasoning as "Inference".
+- Rank evidence as official patch notes > tested community code or data > player lore, and say which kind each claim rests on.
 - Date anything a patch can change, and name the patch or the date it was read.
 - When sources disagree, keep both with attribution, say which is better supported, and choose one for `tools/ballistics.py`. Don't silently overwrite.
-- When a claim turns out false, fix it in place, fix the code if the code uses it, and note the correction in the log.
+- Compute every number on a page with `tools/ballistics.py`, and check it a second way (by hand, or against a limit the formula must respect) before writing it.
+- When a claim turns out false, fix it in place, fix the code if the code uses it, and note the correction in `Log.md`.
 
 ## Workflows
 
@@ -49,23 +53,23 @@ Game mechanics are mostly reverse-engineered, and every patch can change them. A
 
 For "what ammo should I use against X", "how many hits to kill", "what are my odds" and similar:
 
-1. Read `wiki/index.md`, then [[hits-to-kill]] and the concept pages it links.
-2. Fetch current ammo and armor stats from the tarkov.dev API ([[tarkov-dev-api]]). Never quote stats from memory. If the API is down, say so and ask for the stats instead of guessing.
+1. Read `Start Here.md`, then [[Hits to Kill]] and the pages it depends on.
+2. Fetch current ammo and armor stats from the tarkov.dev API ([[tarkov.dev API]]). Never quote stats from memory. If the API is down, say so and ask for the stats instead of guessing.
 3. Compute with `tools/ballistics.py`. Don't hand-derive the formulas again in the answer.
-4. Answer with the numbers, the assumptions (zone, hit rate, durability, distance) and the model's limits. Cite pages with `[[slug]]`. Keep the wiki's claims separate from general knowledge you add.
-5. If the answer is a reusable synthesis, offer to file it as a concept page.
+4. Answer with the numbers, the assumptions (zone, hit rate, durability, distance) and the model's limits. Cite pages as `[[Page]]`, and keep the wiki's claims separate from general knowledge you add.
+5. If the answer is a reusable synthesis, offer to file it as a page.
 
 ### Ingest
 
 1. Read the whole source.
-2. Write `wiki/sources/<slug>.md`: what it is, where it lives (a permalink), its licence if it is code or text, and what it says.
-3. Fold it into the concept pages so each still reads as one current account. Flag contradictions. If a formula changes, update `tools/ballistics.py` and its self-checks in the same change.
-4. Update `index.md`, and `overview.md` if coverage changed. Append to `log.md`.
+2. Write `Sources/<Title>.md` from `_templates/Source.md`, including its licence if it is code or text.
+3. Fold it into the mechanic pages so each still reads as one current account. Flag contradictions. If a formula changes, update `tools/ballistics.py` and its self-checks in the same change.
+4. Update `Start Here.md` (the table, and coverage if it changed), then append to `Log.md`.
 5. Commit.
 
 ### Lint
 
-1. Look for contradictions, claims without a source, and broken `[[links]]`.
+1. Look for contradictions, claims without a source, broken `[[links]]`, and pages missing from `Start Here.md`.
 2. Re-check dated claims that are cheap to check: query the API, re-read a source at its latest commit.
 3. Run `python3 tools/ballistics.py`.
 
@@ -73,5 +77,5 @@ Report how many claims you checked and how many were wrong.
 
 ## Git and logging
 
-- `log.md` entries look like `## [YYYY-MM-DD] <type> | <title>` with 1–3 bullets. Types: `ingest`, `query`, `edit`, `lint`, `bootstrap`.
+- `Log.md` entries look like `## [YYYY-MM-DD] <type> | <title>` with 1–3 bullets. Types: `ingest`, `query`, `edit`, `lint`, `bootstrap`.
 - Make one commit per completed operation, with message `<type>: <title>`.

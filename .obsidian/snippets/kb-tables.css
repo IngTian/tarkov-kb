@@ -1,0 +1,68 @@
+/* Tables: framed, striped, full width.
+ * Minimal zeroes Obsidian's table borders and edge padding and shrinks each table
+ * to fit its text, so rows run together and stacked tables don't line up.
+ * Mostly Obsidian's own table variables, set on body.theme-* to beat Minimal's body rule. */
+body.theme-light,
+body.theme-dark {
+  --table-border-width: 1px;
+  --table-border-color: var(--background-modifier-border);
+  --table-header-border-width: 1px;
+  --table-column-first-border-width: 1px;
+  --table-column-last-border-width: 1px;
+  --table-row-last-border-width: 1px;
+  --table-cell-padding: 8px 14px;
+  --table-edge-cell-padding-first: 14px;
+  --table-edge-cell-padding-last: 14px;
+  --table-header-size: var(--table-text-size);
+  --table-header-weight: 600;
+  --table-header-background: rgba(var(--color-blue-rgb), 0.14);
+  --table-row-alt-background: rgba(var(--mono-rgb-100), 0.035);
+  --table-row-background-hover: rgba(var(--color-blue-rgb), 0.07);
+  --table-width: 100%;
+  --table-wrapper-width: 100%;
+}
+
+/* A rounded frame, row lines, and one divider between columns. */
+.markdown-rendered table,
+.cm-table-widget table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--table-border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.markdown-rendered th,
+.markdown-rendered td,
+.cm-table-widget th,
+.cm-table-widget td {
+  border: none;
+  border-bottom: 1px solid var(--table-border-color);
+}
+
+.markdown-rendered tr > :not(:last-child),
+.cm-table-widget tr > :not(:last-child) {
+  border-right: 1px solid var(--table-border-color);
+}
+
+.markdown-rendered tbody tr:last-child td,
+.cm-table-widget tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-rendered thead th,
+.cm-table-widget thead th {
+  background-color: var(--table-header-background);
+  font-weight: 600;
+}
+
+.markdown-rendered tbody tr:nth-child(even),
+.cm-table-widget tbody tr:nth-child(even) {
+  background-color: var(--table-row-alt-background);
+}
+
+/* Two-column tables split 50/50, so stacked ones line up. Wider tables size by content. */
+.markdown-rendered table:has(thead th:nth-child(2):last-child),
+.cm-table-widget table:has(thead th:nth-child(2):last-child) {
+  table-layout: fixed;
+}

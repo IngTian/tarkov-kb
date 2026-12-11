@@ -1,23 +1,33 @@
 # tarkov-kb
 
-An open knowledge base on Escape from Tarkov mechanics, built for AI agents to read and keep up to date, and laid out so you can browse it in Obsidian. It starts with ballistics: penetration, armor damage, blunt damage and hits to kill.
+An open knowledge base on Escape from Tarkov mechanics, written to be read by people in Obsidian and used by AI agents to answer loadout questions. It starts with ballistics: penetration, armor wear, blunt damage and hits to kill.
 
-The aim is to let you ask an agent "which ammo should I run against a class 5 plate carrier, and how many hits does it take?" and get an answer that is computed from current stats, comes from documented formulas, and states its assumptions.
+The aim is to let you ask "which ammo should I run against a class 5 plate carrier, and how many hits does it take?" and get an answer that is computed from current stats, comes from documented formulas, and states its assumptions.
 
-## How it works
+## Read it
 
-- `wiki/concepts/` explains each mechanic: the formula, where it came from, and how far to trust it.
-- `wiki/sources/` records each source: official patch notes, community engines, the tarkov.dev API. It also notes where sources disagree.
-- `tools/ballistics.py` implements the formulas, including a Monte Carlo kill curve over plate and soft armor layers. Python 3, standard library only.
-- Item stats are never copied in. Agents fetch them live from the [tarkov.dev API](https://api.tarkov.dev/graphql), because stats change with patches.
+Open the folder as an Obsidian vault and start at **`Start Here.md`**. When Obsidian asks whether to trust the vault's plugins, say yes: the only plugin is Minimal Theme Settings, which sets the look.
 
-`AGENTS.md` is the rulebook agents follow: how to answer questions, add sources and keep claims checkable. Claude Code loads it automatically through `CLAUDE.md`. Point other agents at `AGENTS.md`.
+Each mechanic page has:
+- a plain-words summary and a one-line takeaway;
+- the formula;
+- a worked example with numbers;
+- the caveats, including where sources disagree.
 
-## Use it
+The pages also read fine on GitHub, though there the callout boxes show as plain quotes.
 
-1. Clone the repo, and if you like, open the folder as an Obsidian vault.
-2. Start your agent in the folder and ask a question. For example: "Compare M995 and M855A1 against a fresh class 5 plate over class 3 soft armor: hits to kill on the thorax."
-3. Run the self-checks with `python3 tools/ballistics.py`.
+| Folder or file | What's there |
+|---|---|
+| `Start Here.md` | overview, reading order, every page, what's not covered yet |
+| `Mechanics/` | one page per mechanic, plus *Hits to Kill*, the how-to for comparing ammo |
+| `Sources/` | one page per source: official patch notes, the TarkovGunsmith engine, the tarkov.dev API |
+| `tools/ballistics.py` | the formulas as code, including a Monte Carlo kill curve (Python 3, standard library only) |
+| `_templates/` | page templates for contributors |
+| `AGENTS.md` | the rules agents follow: answering questions, adding sources, keeping claims checkable |
+
+## Ask an agent
+
+Start Claude Code (or any agent pointed at `AGENTS.md`) in the folder and ask something like: "Compare M995 and M855A1 against a fresh class 5 plate over class 3 soft armor: hits to kill on the thorax." The agent fetches live stats from the [tarkov.dev API](https://api.tarkov.dev/graphql), runs them through `tools/ballistics.py`, and cites the pages it used. Item stats are never copied into the repo, because they change with patches.
 
 To compute directly:
 
@@ -28,9 +38,11 @@ plate = Layer(armor_class=4, max_durability=50, durability=50, destructibility=0
 print(kill_curve(hp=85, layers=[plate], damage=55, pen=40, armor_damage_pct=50)[:6])
 ```
 
+Run `python3 tools/ballistics.py` for the self-checks.
+
 ## Accuracy
 
-Most of these mechanics are reverse-engineered by the community, and a patch can change any of them. Every claim names its source and the date or patch it applies to, and the pages say where sources disagree. Start with `wiki/overview.md` for what's covered and what's still missing. Treat the outputs as a way to compare options, not as exact game values.
+Most of these mechanics are reverse-engineered by the community, and a patch can change any of them. Every claim names its source and the date or patch it applies to, and the pages say where sources disagree. Treat the outputs as a way to compare options, not as exact game values.
 
 ## Contributing
 
@@ -45,9 +57,10 @@ Corrections and new sources are welcome. Follow `AGENTS.md`:
 - [TarkovGunsmith](https://github.com/Xerxes-17/TarkovGunsmith), for its ballistics engine and test-data fits.
 - [tarkov.dev](https://tarkov.dev), for the item API.
 - Battlestate Games, for the patch notes.
+- [Minimal](https://github.com/kepano/obsidian-minimal) and [Minimal Theme Settings](https://github.com/kepano/obsidian-minimal-settings) by Steph Ango (MIT), bundled in `.obsidian/`.
 
 ## License
 
-MIT, see `LICENSE`.
+MIT, see `LICENSE`. The bundled theme and plugin keep their own MIT licences.
 
 This is a fan project. It is not affiliated with or endorsed by Battlestate Games, and Escape from Tarkov is their trademark.

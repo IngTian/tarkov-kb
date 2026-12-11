@@ -1,0 +1,12 @@
+{
+  "search": "path:wiki -file:index -file:log -file:overview",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "colorGroups": [
+    { "query": "path:\"wiki/concepts\"", "color": { "a": 1, "rgb": 14701138 } },
+    { "query": "path:\"wiki/sources\"", "color": { "a": 1, "rgb": 5431378 } }
+  ],
+  "showArrow": true
+}
