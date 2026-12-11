@@ -1,0 +1,17 @@
+/* Accent: one amber hue, tuned per mode so links and highlights stay readable.
+ * Obsidian has a single accent colour for both modes, and a dark accent vanishes on a
+ * dark background (the old #0d1321 had 1.1:1 contrast there). Contrast on the page
+ * background / inside callouts: dark mode #ecb351 8.8:1 / 6.9:1, light mode #985b16
+ * 5.5:1 / 4.9:1, both above WCAG AA's 4.5:1.
+ * !important is needed because Obsidian sets the accent as an inline style on body. */
+body.theme-dark {
+  --accent-h: 38 !important;
+  --accent-s: 80% !important;
+  --accent-l: 62% !important;
+}
+
+body.theme-light {
+  --accent-h: 32 !important;
+  --accent-s: 75% !important;
+  --accent-l: 34% !important;
+}

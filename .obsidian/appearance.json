@@ -1,9 +1,10 @@
 {
-  "accentColor": "#0d1321",
+  "accentColor": "#d98e26",
   "cssTheme": "Minimal",
   "textFontFamily": "Times New Roman",
   "translucency": true,
   "enabledCssSnippets": [
+    "kb-accent",
     "kb-callouts",
     "kb-tables"
   ],
