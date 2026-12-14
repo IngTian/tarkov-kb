@@ -17,6 +17,7 @@ What that means in practice:
 - **Bosses and AI PMCs** wear class 4–6 plates and class 3–4 helmets. Use high-penetration rounds throughout. A low-penetration round mixed into the same magazine is close to a wasted shot against them, because it neither gets through nor wears the plate down much.
 - **Scavs** wear little armor. A mid-penetration, high-damage round beats both extremes: it keeps almost all its damage through class 2 and still gets through class 3.
 - **Don't mix rounds in one magazine.** A fixed rotation can't choose its target, so the weak rounds land on whatever you happen to be shooting. Load separate magazines by expected target instead. The cost is a magazine swap if the target changes mid-raid.
+- **Tracers as an empty-magazine warning.** If you want tracers, put a few (3–5) at the end of the magazine rather than spreading them through it. They tell you the magazine is nearly empty, and they cost little when they hit a plate you've already worn down.
 
 > [!abstract] In one line
 > Choose penetration for the armor you expect, then maximize damage; separate magazines beat mixed ones.
@@ -68,6 +69,19 @@ All stats from the 2026-12-11 data snapshot ([[Ammo]]): **M855A1** damage 49, pe
 >
 > M855 is the scav round: 3 behind FMJ on bare targets, best against class 2, and still 92% through class 3, where FMJ drops to 25%. Both one-shot a 35 HP head under a class 2 helmet when they get through.
 
+> [!example] Tracers: spread through the magazine, or only at the end
+> **Spread through it**, as 1 M856A1 tracer in every 6 rounds, the tracer has to earn its slot by improving your aim. Expected damage per hit on a plated zone, against pure M855A1:
+>
+> | Target plate | 5:1 mix against pure M855A1 | Tracers must raise your hit rate by at least |
+> |---|---|---|
+> | fresh class 4 | −6.1% | 6.5% relative (40% → 42.6%) |
+> | class 5 at 50% | −10.3% | 11.5% |
+> | fresh class 5 | −15.2% | 17.9% |
+>
+> **Only at the end**, the cost depends on what the last rounds hit. On a plate already stripped by the M855A1 before them, almost nothing: against a broken Granit 4, M856A1 gets through 97.6–100% of the time, and expected damage through the class 3 soft armor behind is 45.2 against 47.7. On a new class 4 target late in the magazine, each tracer gets through 65% of the time instead of 94%. That second case is why 3–5 tracers beat 10: the warning only needs to be noticeable.
+>
+> Magazines fire the last round loaded first, so load the tracers first (player knowledge, not from a source page).
+
 # Caveats
 
 > [!warning] Scav gear is player experience, not data
@@ -77,6 +91,7 @@ All stats from the 2026-12-11 data snapshot ([[Ammo]]): **M855A1** damage 49, pe
 > - **Ricochet** off helmets, which lowers every helmet number. How much may depend on the round's own ricochet stat; sources disagree ([[Anatomy of a Hit]]).
 > - **Blunt damage** when soft armor stops a round, which gives low-penetration rounds some damage back against class 3.
 > - **Fragmentation**, **prices**, and the **time a magazine swap costs** in a fight.
+- **How much tracers help your aim**, and whether they reveal your position to players or AI.
 > - The per-bullet tables assume every bullet hits the plate; real fights spread hits over zones ([[Hits to Kill]]).
 
 > [!note] Stats change with patches

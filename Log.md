@@ -39,3 +39,6 @@
 ## [2026-12-14] query | choosing ammo
 - Added [[Choosing Ammo]]: choose penetration for the armor you expect, then maximize damage; separate magazines by target instead of mixing rounds.
 - Worked examples: M855A1 against M856A1 on a Granit 4 and Tagilla's Cult Termite as the plate wears; M855A1, M856A1 and M855 against AI PMC armor; FMJ, M855 and M855A1 against scav armor (scav gear from player experience, flagged).
+
+## [2026-12-14] edit | tracer tip
+- [[Choosing Ammo]]: tracers belong at the end of the magazine as an empty warning, 3–5 rounds; spreading 1 in 6 through it costs 6–15% expected damage on plates unless the tracers improve your aim by at least that much.
