@@ -19,6 +19,8 @@ A knowledge base on Escape from Tarkov mechanics, written and maintained by LLM 
 - `Log.md`: the append-only history.
 - `_templates/`: page templates (`Mechanic.md`, `Source.md`), callout inserts, and math statements for derivations (`Axiom`, `Definition`, `Theorem`, `Lemma`, `Proposition`, `Corollary`, `Property`, `Proof`, `Solution`, `Remark`, `Comment`), used with Obsidian's core Templates plugin. Their styles are in `.obsidian/snippets/kb-math.css`.
 - `tools/ballistics.py`: the formulas on the mechanic pages. `tools/combat.py`: shot-by-shot fights (accuracy, ricochet, armor stacks per zone, limb spreading, time to kill). `tools/build_data.py`: regenerates `db/` and `Data/` from live data. Standard library only; running `ballistics.py` or `combat.py` runs its self-checks.
+- `tools/figures.py`: regenerates the figures in `assets/Mechanics/` from `ballistics.py` and prints the tables the pages quote. It needs matplotlib: `uv run --with matplotlib tools/figures.py`.
+- `assets/`: images embedded in pages as `![[name.png]]`. Generated, so rerun `tools/figures.py` rather than editing them.
 - `Data/` (generated tables) and `db/` (the same data as CSV and JSON for code). Never edit them by hand; rerun `tools/build_data.py`. The exception is `Data/Bots.md`, kept by hand from the SPT database (CC BY-NC-SA: restate numbers, never copy its files).
 - `.obsidian/`: the shared look. Minimal theme, Minimal Settings, and the `kb-callouts` and `kb-tables` snippets.
 

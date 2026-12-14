@@ -60,7 +60,7 @@ Ricochet applies to **helmets and face shields**: a hit at a grazing angle can g
 
 # 4. Does it penetrate each layer?
 
-Each layer gets its own roll against its **resistance**, which is about 10 × class when intact and lower when worn ([[Penetration Chance]]).
+Each layer gets its own roll against its **resistance**, which is about 10 × class when intact and lower when worn ([[Armor Resistance]], [[Penetration Chance]]).
 
 > [!example] M855A1 into the plated spot
 > - **Plate**, class 5, resistance 50.3. Penetration 44 is 6.3 below the resistance, so the chance is $0.4\,(50.3 - 44 - 15)^2 / 100 =$ **30%**.

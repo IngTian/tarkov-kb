@@ -23,7 +23,7 @@ Since 0.14 many vests and rigs carry a hard **plate over soft armor**. A hit on 
 > [!formula] After penetrating a layer
 > Damage and penetration are both multiplied by
 > $$r = \operatorname{clamp}\left(\frac{P}{A + 12},\; 0.6,\; 1\right)$$
-> where $A$ is the layer's resistance at its current durability ([[Penetration Chance]]).
+> where $A$ is the layer's resistance at its current durability ([[Armor Resistance]]).
 
 > [!formula] Blunt damage when soft armor stops the round
 > $$\text{blunt} = \text{bluntThroughput} \cdot \operatorname{clamp}\big(1 - 0.03\,(A - P),\; 0.2,\; 1\big) \cdot \text{damage}$$

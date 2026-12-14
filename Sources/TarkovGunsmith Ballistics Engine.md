@@ -2,7 +2,7 @@
 > **Type:** Source (community code) · **Date:** 2026-11-19 (commit `0d298a1`) · **Read:** 2026-12-10
 > **Tags:** #Type/Source #Topic/Ballistics
 > **Where:** `BackEnd/WishGranter/Statics/Ballistics.cs` in https://github.com/Xerxes-17/TarkovGunsmith
-> **Used by:** [[Penetration Chance]], [[Armor Durability Damage]], [[Damage Through Armor]], [[Body Hit Zones]], [[Hits to Kill]]
+> **Used by:** [[Armor Resistance]], [[Penetration Chance]], [[Armor Durability Damage]], [[Damage Through Armor]], [[Body Hit Zones]], [[Hits to Kill]]
 
 # Summary
 
@@ -15,7 +15,7 @@ The ballistics code behind the TarkovGunsmith calculator. It is the most complet
 
 | Function | Computes | Page |
 |---|---|---|
-| `CalculateFactor_A`, `PenetrationChance` | resistance, and the chance to penetrate one layer | [[Penetration Chance]] |
+| `CalculateFactor_A`, `PenetrationChance` | resistance, and the chance to penetrate one layer | [[Armor Resistance]], [[Penetration Chance]] |
 | `DamageToArmorBlock`, `DamageToArmorPenetration` | durability lost per hit | [[Armor Durability Damage]] |
 | `PenetrationDamage`, `CalculateReductionFactor`, `BluntDamage` | body damage after armor | [[Damage Through Armor]] |
 | `MultiLayerSimulation_EngineV2` | plate + soft armor, the HP distribution, kill chance per hit | [[Hits to Kill]] |

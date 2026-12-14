@@ -17,11 +17,12 @@ An open knowledge base on Escape from Tarkov mechanics, starting with **ballisti
 
 **Start with [[Anatomy of a Hit]]**: one bullet from the trigger pull to the result, every step with numbers. Then [[How Bots Shoot]] for the other side of a fight, and [[Time to Kill]] for both together. The pages below go deeper into each step.
 
-1. [[Penetration Chance]]: resistance, and the penetration curve.
-2. [[Armor Durability Damage]]: how hits wear armor down.
-3. [[Damage Through Armor]]: what reaches the body, plates over soft armor.
-4. [[Body Hit Zones]]: health per part, hitboxes, fragmentation.
-5. [[Hits to Kill]]: putting it together to compare ammo.
+1. [[Armor Resistance]]: what a layer resists, by class and durability.
+2. [[Penetration Chance]]: the penetration curve, one layer and plate over soft armor.
+3. [[Armor Durability Damage]]: how hits wear armor down.
+4. [[Damage Through Armor]]: what reaches the body, plates over soft armor.
+5. [[Body Hit Zones]]: health per part, hitboxes, fragmentation.
+6. [[Hits to Kill]]: putting it together to compare ammo.
 
 # All pages
 
@@ -30,7 +31,8 @@ An open knowledge base on Escape from Tarkov mechanics, starting with **ballisti
 | [[Anatomy of a Hit]] | **the main explainer**: one bullet, step by step, to armor and health |
 | [[How Bots Shoot]] | how bosses and AI see, aim (the shrinking ball), miss on purpose and fire |
 | [[Time to Kill]] | your time to kill, the bot's, and the chance you win; Tagilla as the example |
-| [[Penetration Chance]] | the chance a round penetrates one armor layer |
+| [[Armor Resistance]] | resistance by armor class and durability, and where it collapses |
+| [[Penetration Chance]] | the chance a round penetrates one layer, and plate plus soft armor |
 | [[Armor Durability Damage]] | durability points lost per hit |
 | [[Damage Through Armor]] | weakened penetrating rounds, blunt damage, layer order |
 | [[Body Hit Zones]] | HP per part, blacked-out limbs, hitbox thresholds, fragmentation |

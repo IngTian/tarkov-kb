@@ -1,7 +1,7 @@
 > [!info]
 > **Type:** Mechanic · **Updated:** 2026-12-11 · **Game version:** 1.3.5
 > **Tags:** #Type/Mechanic #Topic/Ballistics
-> **Depends On:** [[Penetration Chance]]
+> **Depends On:** [[Armor Resistance]]
 > **Sources:** [[TarkovGunsmith Ballistics Engine]], [[tarkov.dev API]]
 > **Code:** `armor_damage` in `tools/ballistics.py`
 

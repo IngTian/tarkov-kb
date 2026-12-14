@@ -30,3 +30,8 @@
 ## [2026-12-11] query | stash layout
 - Added [[Stash Layout]]: the stash as an optimization problem (minimize expected actions to retrieve an item), its simplifications, and the result that ranking items by use per cell is within one item's usage share of the best layout.
 - Toy examples checked by trying every plan. Further reading covers knapsack, warehouse slotting, rectangle packing and move-to-front.
+
+## [2026-12-14] edit | armor resistance split from penetration chance
+- Split [[Armor Resistance]] out of [[Penetration Chance]]: the resistance curve by class and durability, the share kept (the same for every class), and how fast it drops.
+- [[Penetration Chance]] gains the shape of each piece (a parabola below the resistance, a curve toward 99% above it), the two-layer chance, and class 5 plate figures with and without class 3 soft armor. Added `tools/figures.py` and `assets/Mechanics/`.
+- Correction: class 4 armor at 50% durability against penetration 40 is 95%, not 96%.
