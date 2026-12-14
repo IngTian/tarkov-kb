@@ -23,6 +23,7 @@ An open knowledge base on Escape from Tarkov mechanics, starting with **ballisti
 4. [[Damage Through Armor]]: what reaches the body, plates over soft armor.
 5. [[Body Hit Zones]]: health per part, hitboxes, fragmentation.
 6. [[Hits to Kill]]: putting it together to compare ammo.
+7. [[Choosing Ammo]]: the practical rule, by target.
 
 # All pages
 
@@ -37,6 +38,7 @@ An open knowledge base on Escape from Tarkov mechanics, starting with **ballisti
 | [[Damage Through Armor]] | weakened penetrating rounds, blunt damage, layer order |
 | [[Body Hit Zones]] | HP per part, blacked-out limbs, hitbox thresholds, fragmentation |
 | [[Hits to Kill]] | the kill curve, and how to compare loadouts |
+| [[Choosing Ammo]] | which round for bosses, AI PMCs and scavs, and why not to mix rounds in a magazine |
 | [[Stash Layout]] | where to keep items: the stash as a knapsack, a greedy rule and its bound |
 | [[Ammo]] | every round's stats, by caliber, with the highest class it always penetrates |
 | [[Armor Plates]] | every plate: class, durability, material, effective durability |

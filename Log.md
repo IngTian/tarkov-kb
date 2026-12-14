@@ -35,3 +35,7 @@
 - Split [[Armor Resistance]] out of [[Penetration Chance]]: the resistance curve by class and durability, the share kept (the same for every class), and how fast it drops.
 - [[Penetration Chance]] gains the shape of each piece (a parabola below the resistance, a curve toward 99% above it), the two-layer chance, and class 5 plate figures with and without class 3 soft armor. Added `tools/figures.py` and `assets/Mechanics/`.
 - Correction: class 4 armor at 50% durability against penetration 40 is 95%, not 96%.
+
+## [2026-12-14] query | choosing ammo
+- Added [[Choosing Ammo]]: choose penetration for the armor you expect, then maximize damage; separate magazines by target instead of mixing rounds.
+- Worked examples: M855A1 against M856A1 on a Granit 4 and Tagilla's Cult Termite as the plate wears; M855A1, M856A1 and M855 against AI PMC armor; FMJ, M855 and M855A1 against scav armor (scav gear from player experience, flagged).
