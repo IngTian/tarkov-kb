@@ -34,6 +34,7 @@ An open knowledge base on Escape from Tarkov mechanics, starting with **ballisti
 | [[Time to Kill]] | your time to kill, the bot's, and the chance you win; Tagilla as the example |
 | [[Armor Resistance]] | resistance by armor class and durability, and where it collapses |
 | [[Penetration Chance]] | the chance a round penetrates one layer, and plate plus soft armor |
+| [[Ricochet]] | when helmets deflect a round: the angle, the curve, and how rare it is |
 | [[Armor Durability Damage]] | durability points lost per hit |
 | [[Damage Through Armor]] | weakened penetrating rounds, blunt damage, layer order |
 | [[Body Hit Zones]] | HP per part, blacked-out limbs, hitbox thresholds, fragmentation |

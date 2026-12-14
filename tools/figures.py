@@ -4,6 +4,7 @@ Needs matplotlib (the rest of tools/ is standard library only):
     uv run --with matplotlib tools/figures.py
 Writes PNGs to assets/Mechanics/ and prints the tables the pages quote.
 """
+import math
 from pathlib import Path
 
 import matplotlib
@@ -12,6 +13,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from ballistics import pen_chance, reduction, resistance
+from combat import ricochet_chance
+from matplotlib.patches import Arc, Circle
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "Mechanics"
 CLASS_COLORS = {1: "#2563eb", 2: "#0891b2", 3: "#16a34a", 4: "#a16207", 5: "#ea580c", 6: "#dc2626"}
@@ -125,6 +128,59 @@ def penetration_class5(name, f, title, ghost=None):
     save(fig, name)
 
 
+def ricochet_angle(z=70):
+    """Diagram: how the impact angle is measured on a round helmet, and the rim where it can ricochet."""
+    fig, ax = plt.subplots(figsize=(7.6, 5.6))
+    ax.add_patch(Circle((0, 0), 1, fc="#e5e7eb", ec="#374151", lw=2))
+    ax.text(0.25, -0.05, "helmet\n(cross-section)", fontsize=9, color="#374151", ha="center")
+    for t1, t2 in ((90, 90 + (90 - z)), (270 - (90 - z), 270)):
+        ax.add_patch(Arc((0, 0), 2, 2, theta1=t1, theta2=t2, color="#f59e0b", lw=7, alpha=0.8))
+    ax.annotate(f"rim where θ ≥ {z}°\n(ricochet possible)", xy=(-0.1, 1.0), xytext=(0.45, 1.18), fontsize=8,
+                color="#92400e", ha="left", arrowprops=dict(arrowstyle="-", color="#92400e", lw=0.8))
+    for h, col in ((0.0, "#2563eb"), (0.5, "#16a34a"), (math.sin(math.radians(80)), "#dc2626")):
+        th = math.degrees(math.asin(h))
+        xi = -math.sqrt(1 - h * h)
+        ax.annotate("", xy=(xi, h), xytext=(-2.4, h), arrowprops=dict(arrowstyle="-|>", color=col, lw=2))
+        ax.plot([xi, 1.6 * xi], [h, 1.6 * h], ls="--", color=col, lw=1.2)
+        if th > 0.5:
+            ax.add_patch(Arc((xi, h), 0.55, 0.55, theta1=math.degrees(math.atan2(h, xi)), theta2=180, color=col, lw=1.6))
+        tag = "  head-on" if th < 0.5 else "  grazing" if th > 60 else ""
+        ax.text(-2.4, h + 0.07, f"θ = {th:.0f}°{tag}", fontsize=9, color=col, fontweight="bold")
+    ax.text(-2.4, -1.12,
+            "Bullets fly left to right. Dashed line: perpendicular to the surface at the impact point.\n"
+            "θ is the angle between the bullet's path and that perpendicular:\n"
+            "head-on is θ = 0°, a full graze is θ = 90°.\n"
+            "Measured from the surface instead, the same angles are 90° − θ (head-on = 90°).",
+            fontsize=8.5, color="#374151", va="top")
+    ax.set_xlim(-2.5, 1.15)
+    ax.set_ylim(-1.75, 1.45)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title("How the impact angle θ is measured")
+    save(fig, "ricochet-angle.png")
+
+
+def ricochet_curve():
+    """Ricochet chance against impact angle for two helmets, from the helmet numbers alone."""
+    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    ts = [i / 10 for i in range(901)]
+    for label, par, col in (("Tagilla's welding mask, Altyn (x 0.4, y 0.9, z 70°)", (0.4, 0.9, 70), "#dc2626"),
+                            ("Kiver-M (x 0.2, y 0.7, z 85°)", (0.2, 0.7, 85), "#2563eb")):
+        ys = [100 * ricochet_chance(t, par) for t in ts]
+        z = par[2]
+        ax.plot([t for t in ts if t < z], [y for t, y in zip(ts, ys) if t < z], color=col, lw=2, label=label)
+        ax.plot([t for t in ts if t >= z], [y for t, y in zip(ts, ys) if t >= z], color=col, lw=2)
+        ax.plot(z, 100 * par[0], "o", color=col, ms=4.5)
+        ax.plot(z, 0, "o", mfc="white", mec=col, ms=4.5)
+    ax.set_xticks([0, 15, 30, 45, 60, 70, 75, 85, 90])
+    ax.set_xlim(0, 92)
+    ax.set_ylim(0, 100)
+    ax.legend(fontsize=8, loc="upper left")
+    style(ax, "Ricochet chance by impact angle (helmet numbers alone)", "impact angle θ from the perpendicular (°)",
+          "ricochet chance (%)")
+    save(fig, "ricochet-chance.png")
+
+
 def class5_table():
     rows = ["| Plate durability | Plate $A$ | Layers | 25% | 50% | 75% | 90% |", "|---|---|---|---|---|---|---|"]
     for dur, _ in DUR_COLORS:
@@ -147,4 +203,6 @@ if __name__ == "__main__":
     penetration_class5("penetration-class5-plus-soft3.png", plate_and_soft,
                        "Class 5 plate + new class 3 soft armor: chance to get through both", ghost=plate_alone)
     print("\n".join(class5_table()))
+    ricochet_angle()
+    ricochet_curve()
     print(f"\nwrote figures to {OUT}")

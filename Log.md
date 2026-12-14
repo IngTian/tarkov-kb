@@ -42,3 +42,7 @@
 
 ## [2026-12-14] edit | tracer tip
 - [[Choosing Ammo]]: tracers belong at the end of the magazine as an empty warning, 3–5 rounds; spreading 1 in 6 through it costs 6–15% expected damage on plates unless the tracers improve your aim by at least that much.
+
+## [2026-12-14] edit | ricochet page
+- Added [[Ricochet]]: how the impact angle is measured (diagram), the chance as a straight line from $x$ at the threshold $z$ to $y$ at a full graze, and how rarely hits on a round helmet graze enough.
+- Recorded a competing player-reported claim (ricochet only between 43.5° and 75°, zero outside); its source isn't located yet, so the existing model stays the default. Added the ricochet figures to `tools/figures.py`.

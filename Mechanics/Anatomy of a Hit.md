@@ -40,7 +40,7 @@ How often a hit lands on the plated spot is geometry that the game data doesn't 
 
 # 3. Does it ricochet?
 
-Ricochet applies to **helmets and face shields**: a hit at a grazing angle can glance off and do nothing. Each armored helmet part has three numbers in the game data, $x$, $y$ and $z$ (see [[Helmets]]).
+Ricochet applies to **helmets and face shields**: a hit at a grazing angle can glance off and do nothing. Each armored helmet part has three numbers in the game data, $x$, $y$ and $z$ (see [[Helmets]]). [[Ricochet]] has the angle diagram, the curve and a competing claim.
 
 > [!formula] Ricochet chance (inference)
 > With impact angle $\theta$ measured from the surface normal (0° is head-on, 90° is a full graze):
