@@ -1,15 +1,15 @@
 > [!info]
 > **Type:** How-to · **Updated:** 2026-12-14 · **Game version:** 1.3.5
 > **Tags:** #Type/HowTo #Topic/Loadout
-> **Depends On:** [[Penetration Chance]], [[Armor Durability Damage]], [[Damage Through Armor]]
-> **Sources:** [[tarkov.dev API]] (ammo and plate stats, snapshot 2026-12-11), [[SPT Database]] (bot gear, via [[Bots]])
+> **Depends On:** [Penetration Chance](Penetration%20Chance.md), [Armor Durability Damage](Armor%20Durability%20Damage.md), [Damage Through Armor](Damage%20Through%20Armor.md)
+> **Sources:** [tarkov.dev API](../Sources/tarkov.dev%20API.md) (ammo and plate stats, snapshot 2026-12-11), [SPT Database](../Sources/SPT%20Database.md) (bot gear, via [Bots](../Data/Bots.md))
 > **Code:** `pen_chance`, `reduction`, `armor_damage` in `tools/ballistics.py`
 
 # Summary
 
 Penetration decides whether a round does anything to an armored target; damage decides how much once it does. So:
 
-1. **Pick enough penetration to clear the highest armor class you expect.** Below the armor's resistance, every point of penetration matters a lot ([[Penetration Chance]]).
+1. **Pick enough penetration to clear the highest armor class you expect.** Below the armor's resistance, every point of penetration matters a lot ([Penetration Chance](Penetration%20Chance.md)).
 2. **Then take the most damage you can get at that penetration.** Above the resistance, extra penetration buys little.
 
 What that means in practice:
@@ -26,14 +26,14 @@ What that means in practice:
 
 > [!formula] Expected damage per hit, one armored layer
 > $$E = p(P;\ A) \cdot r(P, A) \cdot \text{damage}$$
-> where $p$ is the chance to penetrate ([[Penetration Chance]]) and $r = \operatorname{clamp}\big(P / (A + 12),\ 0.6,\ 1\big)$ is the weakening ([[Damage Through Armor]]). Both rise with penetration, so a round with less penetration has to make up for it with a lot more raw damage.
+> where $p$ is the chance to penetrate ([Penetration Chance](Penetration%20Chance.md)) and $r = \operatorname{clamp}\big(P / (A + 12),\ 0.6,\ 1\big)$ is the weakening ([Damage Through Armor](Damage%20Through%20Armor.md)). Both rise with penetration, so a round with less penetration has to make up for it with a lot more raw damage.
 
 > [!formula] Wear scales with penetration squared
-> Durability lost per hit is $P \cdot \frac{\text{armorDamage}}{100} \cdot k \cdot \text{destructibility}$ with $k = P / (10 \cdot \text{class})$, clamped ([[Armor Durability Damage]]). Unclamped, that is proportional to $P^2$: a round with 0.68 times the penetration wears a plate only $0.68^2 = 0.46$ times as fast.
+> Durability lost per hit is $P \cdot \frac{\text{armorDamage}}{100} \cdot k \cdot \text{destructibility}$ with $k = P / (10 \cdot \text{class})$, clamped ([Armor Durability Damage](Armor%20Durability%20Damage.md)). Unclamped, that is proportional to $P^2$: a round with 0.68 times the penetration wears a plate only $0.68^2 = 0.46$ times as fast.
 
 # Worked example
 
-All stats from the 2026-12-11 data snapshot ([[Ammo]]): **M855A1** damage 49, penetration 44, armor damage 47%; **M856A1** 52, 38, 44%; **M855** 54, 31, 37%; **FMJ** 57, 23, 33%. Every armor layer is at full durability unless stated.
+All stats from the 2026-12-11 data snapshot ([Ammo](../Data/Ammo.md)): **M855A1** damage 49, penetration 44, armor damage 47%; **M856A1** 52, 38, 44%; **M855** 54, 31, 37%; **FMJ** 57, 23, 33%. Every armor layer is at full durability unless stated.
 
 > [!example] A boss plate: M855A1 against M856A1 as M855A1 wears it down
 > Every bullet hits the plate and M855A1 does the wear. Each row is the plate before that bullet.
@@ -52,7 +52,7 @@ All stats from the 2026-12-11 data snapshot ([[Ammo]]): **M855A1** damage 49, pe
 >
 > M856A1 never beats M855A1 on a plate: its chance is lower at every durability, it wears the plate about 30% less per hit, and its 3 extra damage is lost to the weakening (34.6 kept for M855A1 through a fresh class 5 plate, 31.7 for M856A1). It wins only on unarmored parts, 52 to 49.
 
-> [!example] AI PMCs: mostly class 4 plates and class 3–4 helmets ([[Bots]])
+> [!example] AI PMCs: mostly class 4 plates and class 3–4 helmets ([Bots](../Data/Bots.md))
 > | Fresh armor | M855A1 | M856A1 | M855 |
 > |---|---|---|---|
 > | class 4 | 94.3%, 41.3 kept | 65.2%, 37.8 kept | 13.3%, 32.4 kept |
@@ -85,14 +85,14 @@ All stats from the 2026-12-11 data snapshot ([[Ammo]]): **M855A1** damage 49, pe
 # Caveats
 
 > [!warning] Scav gear is player experience, not data
-> The scav example assumes mostly no helmet and at most class 2–3 armor, from player experience. The wiki has no scav loadout data yet ([[Bots]] covers bosses, AI PMCs, Rogues and Raiders).
+> The scav example assumes mostly no helmet and at most class 2–3 armor, from player experience. The wiki has no scav loadout data yet ([Bots](../Data/Bots.md) covers bosses, AI PMCs, Rogues and Raiders).
 
 > [!warning] Not included
-> - **Ricochet** off helmets, which lowers every helmet number. How much may depend on the round's own ricochet stat; sources disagree ([[Anatomy of a Hit]]).
+> - **Ricochet** off helmets, which lowers every helmet number. How much may depend on the round's own ricochet stat; sources disagree ([Anatomy of a Hit](Anatomy%20of%20a%20Hit.md)).
 > - **Blunt damage** when soft armor stops a round, which gives low-penetration rounds some damage back against class 3.
 > - **Fragmentation**, **prices**, and the **time a magazine swap costs** in a fight.
 - **How much tracers help your aim**, and whether they reveal your position to players or AI.
-> - The per-bullet tables assume every bullet hits the plate; real fights spread hits over zones ([[Hits to Kill]]).
+> - The per-bullet tables assume every bullet hits the plate; real fights spread hits over zones ([Hits to Kill](Hits%20to%20Kill.md)).
 
 > [!note] Stats change with patches
-> Recompute from the current [[tarkov.dev API]] data before relying on any number here, especially the share of PMCs wearing class 5, which the wiki doesn't have.
+> Recompute from the current [tarkov.dev API](../Sources/tarkov.dev%20API.md) data before relying on any number here, especially the share of PMCs wearing class 5, which the wiki doesn't have.

@@ -1,8 +1,8 @@
 > [!info]
 > **Type:** Mechanic · **Updated:** 2026-12-11 · **Game version:** 1.3.5
 > **Tags:** #Type/Mechanic #Topic/Ballistics
-> **Depends On:** [[Armor Resistance]]
-> **Sources:** [[TarkovGunsmith Ballistics Engine]], [[tarkov.dev API]]
+> **Depends On:** [Armor Resistance](Armor%20Resistance.md)
+> **Sources:** [TarkovGunsmith Ballistics Engine](../Sources/TarkovGunsmith%20Ballistics%20Engine.md), [tarkov.dev API](../Sources/tarkov.dev%20API.md)
 > **Code:** `armor_damage` in `tools/ballistics.py`
 
 # Summary
@@ -24,7 +24,7 @@ A round that is stopped wears the armor a little more than one that goes through
 > [!formula] Durability lost per hit
 > $$\Delta\text{dur} = \max\left(1,\; P \cdot \frac{\text{armorDamage}}{100} \cdot k \cdot \text{destructibility}\right), \qquad k = \operatorname{clamp}\left(\frac{P}{10\cdot\text{class}},\, \text{lo},\, \text{hi}\right)$$
 > - (lo, hi) = (0.6, 1.1) when the layer stops the round, and (0.5, 0.9) when it penetrates.
-> - destructibility is the material's `destructibility` from the [[tarkov.dev API]].
+> - destructibility is the material's `destructibility` from the [tarkov.dev API](../Sources/tarkov.dev%20API.md).
 
 > [!formula] Effective durability
 > To compare armors made of different materials: effective durability = max durability ÷ destructibility. A 50-point aramid layer outlasts a 50-point ceramic plate.
@@ -43,7 +43,7 @@ A round that is stopped wears the armor a little more than one that goes through
 # Caveats
 
 > [!warning] An estimate, not game code
-> This formula is a regression fit to in-game test data, so read its results as estimates. One term is this wiki's reading of the source: its code computes (P ÷ class) × 10, which almost always hits the upper clamp, while its comments cite minima that only P ÷ (10 × class) can produce. The reasoning is in [[TarkovGunsmith Ballistics Engine]].
+> This formula is a regression fit to in-game test data, so read its results as estimates. One term is this wiki's reading of the source: its code computes (P ÷ class) × 10, which almost always hits the upper clamp, while its comments cite minima that only P ÷ (10 × class) can produce. The reasoning is in [TarkovGunsmith Ballistics Engine](../Sources/TarkovGunsmith%20Ballistics%20Engine.md).
 
 > [!note] Two modeling choices
 > - When a plate stops the round, the soft armor behind it loses no durability.

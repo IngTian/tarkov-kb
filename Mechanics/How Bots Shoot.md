@@ -1,10 +1,10 @@
 > [!info]
 > **Type:** Explainer · **Updated:** 2026-12-11 · **Game version:** 1.3.5
 > **Tags:** #Type/Explainer #Topic/AI
-> **Depends On:** [[Anatomy of a Hit]]
-> **Sources:** [[SPT Database]], [[Bot AI Code]]
+> **Depends On:** [Anatomy of a Hit](Anatomy%20of%20a%20Hit.md)
+> **Sources:** [SPT Database](../Sources/SPT%20Database.md), [Bot AI Code](../Sources/Bot%20AI%20Code.md)
 > **Code:** `Shooter(first_shot_s=..., forced_misses=...)` in `tools/combat.py`
-> **Data:** [[Bots]]
+> **Data:** [Bots](../Data/Bots.md)
 
 # Summary
 
@@ -17,15 +17,15 @@ Bots (bosses like Tagilla, AI PMCs, Rogues, Raiders) don't aim like players. Eac
 5. It throws in some **deliberate misses**, more of them at longer range.
 6. It holds the trigger in short **bursts**.
 
-Once a bot's bullet lands, everything in [[Anatomy of a Hit]] applies unchanged.
+Once a bot's bullet lands, everything in [Anatomy of a Hit](Anatomy%20of%20a%20Hit.md) applies unchanged.
 
 > [!abstract] In one line
 > A boss up close is slow to start (seeing, then aiming) but deadly once aimed. Within about 25 m Tagilla's settled aim is off by only centimetres. AI PMCs aim faster but scatter more, and at 50 m they miss a lot.
 
 > [!warning] What this page rests on
-> - **The numbers** come from the game data that SPT redistributes. A community fork carries the current game version, 1.3.5 ([[SPT Database]]).
-> - **How they combine** comes from the community's reading of the decompiled game client, cross-checked against the SAIN mod ([[Bot AI Code]]). The formulas below are paraphrased, not copied.
-> - **Two things are unknown,** so a bot's exact hit chance can't be derived yet: the curves that turn distance and angle into aim time, and the size of the body hitboxes. [[Time to Kill]] therefore treats the bot's hit rate as a setting and shows how much it matters.
+> - **The numbers** come from the game data that SPT redistributes. A community fork carries the current game version, 1.3.5 ([SPT Database](../Sources/SPT%20Database.md)).
+> - **How they combine** comes from the community's reading of the decompiled game client, cross-checked against the SAIN mod ([Bot AI Code](../Sources/Bot%20AI%20Code.md)). The formulas below are paraphrased, not copied.
+> - **Two things are unknown,** so a bot's exact hit chance can't be derived yet: the curves that turn distance and angle into aim time, and the size of the body hitboxes. [Time to Kill](Time%20to%20Kill.md) therefore treats the bot's hit rate as a setting and shows how much it matters.
 
 # 1. Seeing you
 
@@ -101,7 +101,7 @@ The bot aims at your torso whenever it can see it. Otherwise it picks a random b
 | First-contact delay | 80% × 0.1 s | 80% × 0.75 s with preset | 40% × 0.75 s with preset |
 | Visible distance / angle | 137 m / 180° | 127 m / 70° with preset | 127 m / 70° with preset |
 
-"With preset" means the role preset in `globals.json` overrides the bot's own file. There is no preset for Tagilla or Killa. For these bots, every difficulty level has the same settings. Health and loadouts are on [[Bots]].
+"With preset" means the role preset in `globals.json` overrides the bot's own file. There is no preset for Tagilla or Killa. For these bots, every difficulty level has the same settings. Health and loadouts are on [Bots](../Data/Bots.md).
 
 # Caveats
 

@@ -2,11 +2,11 @@
 > **Type:** Source (community reverse engineering) · **Read:** 2026-12-11
 > **Tags:** #Type/Source #Topic/AI
 > **Where:** the decompiled game client as studied by the SPT modding community (the build behind SPT 4.0, slightly older than 1.3.5; not linked, because it is Battlestate's proprietary code), cross-checked against the SAIN mod, https://github.com/Solarint/SAIN (commit `005a740`, `Patches/Shoot/AimDataPatches.cs`)
-> **Used by:** [[How Bots Shoot]]
+> **Used by:** [How Bots Shoot](../Mechanics/How%20Bots%20Shoot.md)
 
 # Summary
 
-The game client decides how a bot turns its settings ([[SPT Database]]) into a shot. The client is closed source, so the evidence is the community's decompiled copy, read only for behaviour. A second, independent check is SAIN, an open mod that replaces parts of the bot aiming: its code reproduces the vanilla formulas before changing them, and a comment in it documents the vanilla aim-point formula. That matches the decompiled client. Neither repository has a licence, so [[How Bots Shoot]] paraphrases the formulas and copies no code.
+The game client decides how a bot turns its settings ([SPT Database](SPT%20Database.md)) into a shot. The client is closed source, so the evidence is the community's decompiled copy, read only for behaviour. A second, independent check is SAIN, an open mod that replaces parts of the bot aiming: its code reproduces the vanilla formulas before changing them, and a comment in it documents the vanilla aim-point formula. That matches the decompiled client. Neither repository has a licence, so [How Bots Shoot](../Mechanics/How%20Bots%20Shoot.md) paraphrases the formulas and copies no code.
 
 # What it shows
 

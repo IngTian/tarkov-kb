@@ -1,9 +1,9 @@
 > [!info]
 > **Type:** Mechanic · **Updated:** 2026-12-11 · **Game version:** 1.3.5
 > **Tags:** #Type/Mechanic #Topic/Health
-> **Sources:** [[SPT Database]], [[BSG Patch 0.14.6.0]], [[TarkovGunsmith Ballistics Engine]], [[tarkov.dev API]]
+> **Sources:** [SPT Database](../Sources/SPT%20Database.md), [BSG Patch 0.14.6.0](../Sources/BSG%20Patch%200.14.6.0.md), [TarkovGunsmith Ballistics Engine](../Sources/TarkovGunsmith%20Ballistics%20Engine.md), [tarkov.dev API](../Sources/tarkov.dev%20API.md)
 > **Code:** `PLAYER_HP`, `BOT_HP`, `OVER_DAMAGE`, `Target.apply` in `tools/combat.py`
-> **Data:** [[Bots]] (boss and AI health)
+> **Data:** [Bots](../Data/Bots.md) (boss and AI health)
 
 # Summary
 
@@ -26,7 +26,7 @@ Since 0.14.6.0, limb and head hitboxes also have a penetration threshold of 20: 
 > | Each leg | 65 |
 > | Total | 440 |
 >
-> From the game's own settings (`globals.json` in the [[SPT Database]]); Gunsmith agrees. Bosses and AI have far more: Tagilla has 1,220 ([[Bots]]).
+> From the game's own settings (`globals.json` in the [SPT Database](../Sources/SPT%20Database.md)); Gunsmith agrees. Bosses and AI have far more: Tagilla has 1,220 ([Bots](../Data/Bots.md)).
 
 > [!formula] Damage to a blacked-out part
 > Damage to a part already at 0, and damage beyond what took it to 0, is spread evenly over every part still alive, multiplied by a factor $m$:

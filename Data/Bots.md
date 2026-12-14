@@ -1,11 +1,11 @@
 > [!info]
 > **Type:** Data · **Snapshot:** 2026-12-11 · **Game version:** 1.3.5
 > **Tags:** #Type/Data #Topic/AI
-> **Source:** [[SPT Database]] (1.3.5 fork, commit `4c7b375`), Tagilla also cross-checked against [[tarkov.dev API]]. Maintained by hand: numbers restated, not copied files.
+> **Source:** [SPT Database](../Sources/SPT%20Database.md) (1.3.5 fork, commit `4c7b375`), Tagilla also cross-checked against [tarkov.dev API](../Sources/tarkov.dev%20API.md). Maintained by hand: numbers restated, not copied files.
 
 # Bots
 
-Health and the most common gear for the bots the [[Time to Kill]] models use. Spawn shares are each item's weight divided by the total weight in its slot. How bots aim is on [[How Bots Shoot]].
+Health and the most common gear for the bots the [Time to Kill](../Mechanics/Time%20to%20Kill.md) models use. Spawn shares are each item's weight divided by the total weight in its slot. How bots aim is on [How Bots Shoot](../Mechanics/How%20Bots%20Shoot.md).
 
 # Health per body part
 

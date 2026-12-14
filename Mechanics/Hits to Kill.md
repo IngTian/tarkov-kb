@@ -1,8 +1,8 @@
 > [!info]
 > **Type:** How-to · **Updated:** 2026-12-11 · **Game version:** 1.3.5
 > **Tags:** #Type/HowTo #Topic/Loadout
-> **Depends On:** [[Penetration Chance]], [[Armor Durability Damage]], [[Damage Through Armor]], [[Body Hit Zones]]
-> **Sources:** [[TarkovGunsmith Ballistics Engine]], [[tarkov.dev API]]
+> **Depends On:** [Penetration Chance](Penetration%20Chance.md), [Armor Durability Damage](Armor%20Durability%20Damage.md), [Damage Through Armor](Damage%20Through%20Armor.md), [Body Hit Zones](Body%20Hit%20Zones.md)
+> **Sources:** [TarkovGunsmith Ballistics Engine](../Sources/TarkovGunsmith%20Ballistics%20Engine.md), [tarkov.dev API](../Sources/tarkov.dev%20API.md)
 > **Code:** `kill_curve` in `tools/ballistics.py`
 
 # Summary
@@ -20,7 +20,7 @@ The curve accounts for three things at once:
 # Recipe
 
 > [!formula] Steps
-> 1. **Get live stats** from the [[tarkov.dev API]]. For each candidate ammo: `damage`, `penetrationPower`, `armorDamage`, `fragmentationChance`. For the target's armor on the zone you aim at: each layer's class, durability, material destructibility, blunt throughput, and whether it is a plate. Use the right `gameMode`, and never use stats from memory.
+> 1. **Get live stats** from the [tarkov.dev API](../Sources/tarkov.dev%20API.md). For each candidate ammo: `damage`, `penetrationPower`, `armorDamage`, `fragmentationChance`. For the target's armor on the zone you aim at: each layer's class, durability, material destructibility, blunt throughput, and whether it is a plate. Use the right `gameMode`, and never use stats from memory.
 > 2. **Build the layers** for that zone, outermost first: the plate if any, then the soft armor. Start at full durability unless you know the armor is worn.
 > 3. **Run `kill_curve`** with the zone's HP: 85 for the thorax, 35 for the head. Element $n$ is P(dead by hit $n$).
 > 4. **Compare** the median hits to kill (where the curve crosses 50%), the hits to reach 90%, and P(kill within $k$ hits).

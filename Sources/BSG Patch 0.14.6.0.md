@@ -2,7 +2,7 @@
 > **Type:** Source (official) · **Date:** 2024-04-25 · **Read:** 2026-12-10
 > **Tags:** #Type/Source #Topic/Ballistics
 > **Where:** https://vk.ru/@escapefromtarkov-patch-01460 (Battlestate Games' official post, Russian)
-> **Used by:** [[Armor Resistance]], [[Penetration Chance]], [[Body Hit Zones]], [[Damage Through Armor]]
+> **Used by:** [Armor Resistance](../Mechanics/Armor%20Resistance.md), [Penetration Chance](../Mechanics/Penetration%20Chance.md), [Body Hit Zones](../Mechanics/Body%20Hit%20Zones.md), [Damage Through Armor](../Mechanics/Damage%20Through%20Armor.md)
 
 # Summary
 
@@ -22,4 +22,4 @@ Battlestate Games' official notes for patch 0.14.6.0. They reworked armor penetr
 > - Passing through a body hitbox lowers the bullet's damage and penetration for the next hitbox. The loss depends mostly on the round's penetration, then on its caliber and the threshold: more penetration and a larger caliber mean less loss.
 
 > [!note] Matches the community formula
-> The English summaries add that intact armor's resistance is about class × 10. The community resistance formula gives 10.06 × class at full durability ([[Armor Resistance]]).
+> The English summaries add that intact armor's resistance is about class × 10. The community resistance formula gives 10.06 × class at full durability ([Armor Resistance](../Mechanics/Armor%20Resistance.md)).

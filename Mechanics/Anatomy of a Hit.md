@@ -1,13 +1,13 @@
 > [!info]
 > **Type:** Explainer · **Updated:** 2026-12-11 · **Game version:** 1.3.5
 > **Tags:** #Type/Explainer #Topic/Ballistics
-> **Depends On:** [[Penetration Chance]], [[Armor Durability Damage]], [[Damage Through Armor]], [[Body Hit Zones]]
-> **Sources:** [[TarkovGunsmith Ballistics Engine]], [[BSG Patch 0.14.6.0]], [[tarkov.dev API]]
+> **Depends On:** [Penetration Chance](Penetration%20Chance.md), [Armor Durability Damage](Armor%20Durability%20Damage.md), [Damage Through Armor](Damage%20Through%20Armor.md), [Body Hit Zones](Body%20Hit%20Zones.md)
+> **Sources:** [TarkovGunsmith Ballistics Engine](../Sources/TarkovGunsmith%20Ballistics%20Engine.md), [BSG Patch 0.14.6.0](../Sources/BSG%20Patch%200.14.6.0.md), [tarkov.dev API](../Sources/tarkov.dev%20API.md)
 > **Code:** `shoot` in `tools/combat.py`
 
 # Summary
 
-This page follows one bullet from the trigger pull to its result: where it lands, whether it glances off, what the armor does to it, and what is left of the armor and of the person afterwards. Every later page, including [[Time to Kill]], is this sequence repeated until someone dies.
+This page follows one bullet from the trigger pull to its result: where it lands, whether it glances off, what the armor does to it, and what is left of the armor and of the person afterwards. Every later page, including [Time to Kill](Time%20to%20Kill.md), is this sequence repeated until someone dies.
 
 > [!abstract] The sequence
 > 1. **Does it hit, and where?** Set by your accuracy.
@@ -20,7 +20,7 @@ This page follows one bullet from the trigger pull to its result: where it lands
 > 8. **Health.** The part takes the damage. A blacked-out part passes it on to the rest of the body.
 > 9. **Death check.** Head or thorax at 0.
 
-The running example: a **5.56x45mm M855A1** (damage 49, penetration 44, armor damage 47%, fragmentation 44%, ricochet 38%; from [[Ammo]]) fired at a player wearing a **6B13 M (Killa Edition)** with a **Granit 4 front plate** ([[Body Armor]], [[Armor Plates]]).
+The running example: a **5.56x45mm M855A1** (damage 49, penetration 44, armor damage 47%, fragmentation 44%, ricochet 38%; from [Ammo](../Data/Ammo.md)) fired at a player wearing a **6B13 M (Killa Edition)** with a **Granit 4 front plate** ([Body Armor](../Data/Body%20Armor.md), [Armor Plates](../Data/Armor%20Plates.md)).
 
 # 1. Does it hit, and where?
 
@@ -40,7 +40,7 @@ How often a hit lands on the plated spot is geometry that the game data doesn't 
 
 # 3. Does it ricochet?
 
-Ricochet applies to **helmets and face shields**: a hit at a grazing angle can glance off and do nothing. Each armored helmet part has three numbers in the game data, $x$, $y$ and $z$ (see [[Helmets]]). [[Ricochet]] has the angle diagram, the curve and a competing claim.
+Ricochet applies to **helmets and face shields**: a hit at a grazing angle can glance off and do nothing. Each armored helmet part has three numbers in the game data, $x$, $y$ and $z$ (see [Helmets](../Data/Helmets.md)). [Ricochet](Ricochet.md) has the angle diagram, the curve and a competing claim.
 
 > [!formula] Ricochet chance (inference)
 > With impact angle $\theta$ measured from the surface normal (0° is head-on, 90° is a full graze):
@@ -60,7 +60,7 @@ Ricochet applies to **helmets and face shields**: a hit at a grazing angle can g
 
 # 4. Does it penetrate each layer?
 
-Each layer gets its own roll against its **resistance**, which is about 10 × class when intact and lower when worn ([[Armor Resistance]], [[Penetration Chance]]).
+Each layer gets its own roll against its **resistance**, which is about 10 × class when intact and lower when worn ([Armor Resistance](Armor%20Resistance.md), [Penetration Chance](Penetration%20Chance.md)).
 
 > [!example] M855A1 into the plated spot
 > - **Plate**, class 5, resistance 50.3. Penetration 44 is 6.3 below the resistance, so the chance is $0.4\,(50.3 - 44 - 15)^2 / 100 =$ **30%**.
@@ -70,7 +70,7 @@ Each layer gets its own roll against its **resistance**, which is about 10 × cl
 
 # 5. Armor wear
 
-Every layer the bullet touches loses durability, whether or not it stops it ([[Armor Durability Damage]]). Wear lowers resistance, so each hit makes the next one likelier to get through.
+Every layer the bullet touches loses durability, whether or not it stops it ([Armor Durability Damage](Armor%20Durability%20Damage.md)). Wear lowers resistance, so each hit makes the next one likelier to get through.
 
 > [!example] What one hit costs
 > - **Plate:** $44 \times 0.47 \times 0.88 \times 0.6 \approx$ **10.9 of its 50 points**. 0.6 is ceramic's destructibility in the live data.
@@ -80,7 +80,7 @@ Every layer the bullet touches loses durability, whether or not it stops it ([[A
 
 # 6. Damage reaching the body
 
-> [!formula] Three outcomes per layer ([[Damage Through Armor]])
+> [!formula] Three outcomes per layer ([Damage Through Armor](Damage%20Through%20Armor.md))
 > - **Penetrated:** damage and penetration × $\operatorname{clamp}(P / (A + 12),\ 0.6,\ 1)$. The bullet continues.
 > - **Stopped by a plate:** no damage.
 > - **Stopped by soft armor:** blunt damage of $\text{throughput} \times \operatorname{clamp}(1 - 0.03(A - P),\ 0.2,\ 1) \times \text{damage}$.
@@ -93,7 +93,7 @@ Every layer the bullet touches loses durability, whether or not it stops it ([[A
 
 # 7. Fragmentation
 
-A round with penetration of at least 20 that reaches the body fragments with its fragmentation chance, dealing 1.5 × damage ([[Body Hit Zones]]). For M855A1 that's 44%: the 25.5 becomes 38.3 on those hits.
+A round with penetration of at least 20 that reaches the body fragments with its fragmentation chance, dealing 1.5 × damage ([Body Hit Zones](Body%20Hit%20Zones.md)). For M855A1 that's 44%: the 25.5 becomes 38.3 on those hits.
 
 # 8. Health, and damage to blacked-out parts
 
@@ -106,7 +106,7 @@ The damage lands on the part that was hit. The body has seven parts with their o
 > The effective factor for an arm is $m = 0.7 \times 0.7 = 0.49$, so each living part, the thorax and head included, loses $60 \times 0.49 / 6 = 4.9$.
 
 > [!note] Where the factors come from
-> The game's own settings give each part a source factor (arms 0.7, stomach 1.5, legs 1.0) and a received factor of 0.7 on every part. The effective factor is their product: arms 0.49, stomach 1.05, legs 0.70. That the two multiply is an inference, explained in [[Body Hit Zones]].
+> The game's own settings give each part a source factor (arms 0.7, stomach 1.5, legs 1.0) and a received factor of 0.7 on every part. The effective factor is their product: arms 0.49, stomach 1.05, legs 0.70. That the two multiply is an inference, explained in [Body Hit Zones](Body%20Hit%20Zones.md).
 
 # 9. Death check
 
@@ -117,4 +117,4 @@ The person dies when the **head or the thorax** reaches 0. Other parts at 0 don'
 > - **28%: it goes through both layers.** The thorax takes 25.5, or 38.3 if it fragments. The plate loses 10.9, the soft armor 2.5.
 > - **2%: the plate is beaten but the soft armor stops it.** The thorax takes 11.4 blunt damage.
 
-[[Time to Kill]] repeats this until the head or thorax reaches 0.
+[Time to Kill](Time%20to%20Kill.md) repeats this until the head or thorax reaches 0.

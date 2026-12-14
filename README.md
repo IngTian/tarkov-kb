@@ -6,7 +6,7 @@ The aim is to let you ask "which ammo should I run against a class 5 plate carri
 
 ## Read it
 
-Open the folder as an Obsidian vault and start at **`Start Here.md`**. When Obsidian asks whether to trust the vault's plugins, say yes. There are two: Minimal Theme Settings, which sets the look, and Latex Suite, which gives math-typing shortcuts when you edit (type `mk` for inline math, `dm` for a display equation).
+**The recommended way to read it is Obsidian.** Open the folder as a vault and start at **`Start Here.md`**: the callout boxes, colors and math render the way they were designed. When Obsidian asks whether to trust the vault's plugins, say yes. There are two: Minimal Theme Settings, which sets the look, and Latex Suite, which gives math-typing shortcuts when you edit (type `mk` for inline math, `dm` for a display equation).
 
 Each mechanic page has:
 - a plain-words summary and a one-line takeaway;
@@ -14,7 +14,7 @@ Each mechanic page has:
 - a worked example with numbers;
 - the caveats, including where sources disagree.
 
-The pages also read fine on GitHub, though there the callout boxes show as plain quotes.
+The pages also work on GitHub: links, figures, tables and math all render there, but the callout boxes show as plain quotes with their `[!type]` tag. Start at [Start Here](Start%20Here.md).
 
 | Folder or file | What's there |
 |---|---|

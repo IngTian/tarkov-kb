@@ -8,5 +8,7 @@
     "/(^|\\/)CLAUDE\\.md$/",
     "/(^|\\/)scratch(\\/|$)/"
   ],
-  "vimMode": true
+  "vimMode": true,
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative"
 }

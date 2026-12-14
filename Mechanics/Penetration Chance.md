@@ -1,13 +1,13 @@
 > [!info]
 > **Type:** Mechanic · **Updated:** 2026-12-14 · **Game version:** 1.3.5
 > **Tags:** #Type/Mechanic #Topic/Ballistics
-> **Depends On:** [[Armor Resistance]]
-> **Sources:** [[BSG Patch 0.14.6.0]], [[TarkovGunsmith Ballistics Engine]]
+> **Depends On:** [Armor Resistance](Armor%20Resistance.md)
+> **Sources:** [BSG Patch 0.14.6.0](../Sources/BSG%20Patch%200.14.6.0.md), [TarkovGunsmith Ballistics Engine](../Sources/TarkovGunsmith%20Ballistics%20Engine.md)
 > **Code:** `pen_chance`, `reduction` in `tools/ballistics.py`; figures from `tools/figures.py`
 
 # Summary
 
-Whether a round goes through an armor layer depends on how its penetration $P$ compares with the layer's resistance $A$ ([[Armor Resistance]]):
+Whether a round goes through an armor layer depends on how its penetration $P$ compares with the layer's resistance $A$ ([Armor Resistance](Armor%20Resistance.md)):
 
 - **More than 15 below $A$:** it never penetrates.
 - **The 15 points just below $A$:** the chance climbs from 0 to 90% along a parabola. The climb is slow at first and steep at the end: 5, 10 and 15 points into the band give 10%, 40% and 90%.
@@ -16,7 +16,7 @@ Whether a round goes through an armor layer depends on how its penetration $P$ c
 
 So penetration below $A$ is worth far more than penetration above it. Fifteen points below $A$ buy 0 → 90%; fifteen points above buy only 90 → 97%.
 
-Damaged armor resists less ([[Armor Durability Damage]]), so every hit on armor makes the next round more likely to get through. A round that does get through is weakened before it meets the next layer ([[Damage Through Armor]]), so on a plated zone what counts is the chance through both the plate and the soft armor behind it.
+Damaged armor resists less ([Armor Durability Damage](Armor%20Durability%20Damage.md)), so every hit on armor makes the next round more likely to get through. A round that does get through is weakened before it meets the next layer ([Damage Through Armor](Damage%20Through%20Armor.md)), so on a plated zone what counts is the chance through both the plate and the soft armor behind it.
 
 > [!abstract] In one line
 > A round needs penetration near the resistance to have a real chance, and resistance + 15 to be sure. Below the resistance every point counts; above it, few do.
@@ -43,14 +43,14 @@ Damaged armor resists less ([[Armor Durability Damage]]), so every hit on armor 
 
 > [!formula] Through a plate and the soft armor behind it
 > $$P(\text{both}) = p\big(P;\ A_{\text{plate}}\big) \cdot p\big(r \cdot P;\ A_{\text{soft}}\big)$$
-> where $p$ is the one-layer chance above and $r = \operatorname{clamp}\big(P / (A_{\text{plate}} + 12),\ 0.6,\ 1\big)$ is the weakening from [[Damage Through Armor]].
+> where $p$ is the one-layer chance above and $r = \operatorname{clamp}\big(P / (A_{\text{plate}} + 12),\ 0.6,\ 1\big)$ is the weakening from [Damage Through Armor](Damage%20Through%20Armor.md).
 
 # Worked example
 
 > [!example] Illustrative class 4 armor, at full and at half durability
 > Resistance is 40.2 at 100% durability and 34.6 at 50%.
 >
-> ![[penetration-class4.png]]
+> ![penetration class4](../assets/Mechanics/penetration-class4.png)
 >
 > | Round penetration | Chance at 100% | Chance at 50% |
 > |---|---|---|
@@ -67,11 +67,11 @@ Damaged armor resists less ([[Armor Durability Damage]]), so every hit on armor 
 > [!example] Illustrative: a class 5 plate, alone and over class 3 soft armor
 > The dots mark the penetration needed for a 25%, 50% and 75% chance at each plate durability.
 >
-> ![[penetration-class5-plate.png]]
+> ![penetration class5 plate](../assets/Mechanics/penetration-class5-plate.png)
 >
 > Through the plate **and** a new class 3 soft armor behind it (solid), against the plate alone (dashed):
 >
-> ![[penetration-class5-plus-soft3.png]]
+> ![penetration class5 plus soft3](../assets/Mechanics/penetration-class5-plus-soft3.png)
 >
 > Penetration needed for each chance (soft armor kept at 100%):
 >

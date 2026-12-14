@@ -1,12 +1,12 @@
 > [!info]
 > **Type:** Mechanic · **Updated:** 2026-12-14 · **Game version:** 1.3.5
 > **Tags:** #Type/Mechanic #Topic/Ballistics
-> **Sources:** [[TarkovGunsmith Ballistics Engine]], [[BSG Patch 0.14.6.0]]
+> **Sources:** [TarkovGunsmith Ballistics Engine](../Sources/TarkovGunsmith%20Ballistics%20Engine.md), [BSG Patch 0.14.6.0](../Sources/BSG%20Patch%200.14.6.0.md)
 > **Code:** `resistance` in `tools/ballistics.py`; figures from `tools/figures.py`
 
 # Summary
 
-Every armor layer has a **resistance**, the number a bullet's penetration is compared against ([[Penetration Chance]]). Two things set it: the armor's class, and how much of its durability is left.
+Every armor layer has a **resistance**, the number a bullet's penetration is compared against ([Penetration Chance](Penetration%20Chance.md)). Two things set it: the armor's class, and how much of its durability is left.
 
 - **New armor** resists about 10 × its class: a new class 4 plate has resistance 40.2.
 - **Destroyed armor** (0% durability) resists about 1 × its class, which is almost nothing.
@@ -36,7 +36,7 @@ The class only scales the curve, so those shares are the same for every class. O
 # Worked example
 
 > [!example] Resistance by class and durability
-> ![[armor-resistance.png]]
+> ![armor resistance](../assets/Mechanics/armor-resistance.png)
 >
 > | Class | 0% | 25% | 50% | 75% | 100% |
 > |---|---|---|---|---|---|
@@ -58,4 +58,4 @@ The class only scales the curve, so those shares are the same for every class. O
 > The constants land almost exactly on 10 × class at full durability and 1 × class at zero. That suggests they were tuned for those two endpoints, but BSG has never published the reasoning.
 
 > [!note] Where durability comes from
-> How much durability each hit removes is on [[Armor Durability Damage]]. A plate at 0% durability is skipped entirely: every round passes it ([[Penetration Chance]]).
+> How much durability each hit removes is on [Armor Durability Damage](Armor%20Durability%20Damage.md). A plate at 0% durability is skipped entirely: every round passes it ([Penetration Chance](Penetration%20Chance.md)).

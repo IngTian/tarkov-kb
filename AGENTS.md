@@ -20,15 +20,19 @@ A knowledge base on Escape from Tarkov mechanics, written and maintained by LLM 
 - `_templates/`: page templates (`Mechanic.md`, `Source.md`), callout inserts, and math statements for derivations (`Axiom`, `Definition`, `Theorem`, `Lemma`, `Proposition`, `Corollary`, `Property`, `Proof`, `Solution`, `Remark`, `Comment`), used with Obsidian's core Templates plugin. Their styles are in `.obsidian/snippets/kb-math.css`.
 - `tools/ballistics.py`: the formulas on the mechanic pages. `tools/combat.py`: shot-by-shot fights (accuracy, ricochet, armor stacks per zone, limb spreading, time to kill). `tools/build_data.py`: regenerates `db/` and `Data/` from live data. Standard library only; running `ballistics.py` or `combat.py` runs its self-checks.
 - `tools/figures.py`: regenerates the figures in `assets/Mechanics/` from `ballistics.py` and prints the tables the pages quote. It needs matplotlib: `uv run --with matplotlib tools/figures.py`.
-- `assets/`: images embedded in pages as `![[name.png]]`. Generated, so rerun `tools/figures.py` rather than editing them.
+- `assets/`: images embedded in pages with relative paths (see Links and images). Generated, so rerun `tools/figures.py` rather than editing them.
 - `Data/` (generated tables) and `db/` (the same data as CSV and JSON for code). Never edit them by hand; rerun `tools/build_data.py`. The exception is `Data/Bots.md`, kept by hand from the SPT database (CC BY-NC-SA: restate numbers, never copy its files).
-- `.obsidian/`: the shared look. Minimal theme, Minimal Settings, and the `kb-callouts` and `kb-tables` snippets.
+- `.obsidian/`: the shared look. Minimal theme, Minimal Settings, and the `kb-callouts` and `kb-tables` snippets. `app.json` makes Obsidian insert relative markdown links, so links added there follow the convention below.
 
 ## Pages
 
 Pages are read by people as much as by agents, so they're written to be read top to bottom.
 
-- **Names:** Title Case filenames with spaces. The filename is the page title, so links read as `[[Penetration Chance]]`.
+- **Names:** Title Case filenames with spaces. The filename is the page title.
+- **Links and images:** use relative markdown paths, never `[[wikilinks]]` or `![[embeds]]`, so every link and image works both in Obsidian and on GitHub. Write spaces as `%20`.
+  - Same folder: `[Penetration Chance](Penetration%20Chance.md)`.
+  - Another folder: `[tarkov.dev API](../Sources/tarkov.dev%20API.md)`.
+  - Images: `![armor resistance](../assets/Mechanics/armor-resistance.png)`.
 - **Brief:** every page opens with an `> [!info]` callout holding Type, Updated (or Date and Read for sources), Game version, Tags (`#Type/...`, `#Topic/...`), Depends On, Sources or Used by, and Code. Copy the shape from `_templates/`.
 - **Mechanic pages** have these sections, in order:
   1. `# Summary`: plain words, before any formula, ending with an `> [!abstract] In one line` takeaway.
@@ -56,10 +60,10 @@ Game mechanics are mostly reverse-engineered, and every patch can change them. A
 
 For "what ammo should I use against X", "how many hits to kill", "what are my odds" and similar:
 
-1. Read `Start Here.md`, then [[Hits to Kill]] and the pages it depends on.
-2. Fetch current ammo and armor stats from the tarkov.dev API ([[tarkov.dev API]]). Never quote stats from memory. If the API is down, say so and ask for the stats instead of guessing.
+1. Read `Start Here.md`, then [Hits to Kill](Mechanics/Hits%20to%20Kill.md) and the pages it depends on.
+2. Fetch current ammo and armor stats from the tarkov.dev API ([tarkov.dev API](Sources/tarkov.dev%20API.md)). Never quote stats from memory. If the API is down, say so and ask for the stats instead of guessing.
 3. Compute with `tools/ballistics.py`. Don't hand-derive the formulas again in the answer.
-4. Answer with the numbers, the assumptions (zone, hit rate, durability, distance) and the model's limits. Cite pages as `[[Page]]`, and keep the wiki's claims separate from general knowledge you add.
+4. Answer with the numbers, the assumptions (zone, hit rate, durability, distance) and the model's limits. Cite pages by title, and keep the wiki's claims separate from general knowledge you add.
 5. If the answer is a reusable synthesis, offer to file it as a page.
 
 ### Ingest
@@ -72,7 +76,7 @@ For "what ammo should I use against X", "how many hits to kill", "what are my od
 
 ### Lint
 
-1. Look for contradictions, claims without a source, broken `[[links]]`, and pages missing from `Start Here.md`.
+1. Look for contradictions, claims without a source, broken links or image paths, leftover `[[wikilinks]]`, and pages missing from `Start Here.md`.
 2. Re-check dated claims that are cheap to check: query the API, re-read a source at its latest commit.
 3. Run `python3 tools/ballistics.py`.
 

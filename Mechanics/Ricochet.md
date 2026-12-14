@@ -1,7 +1,7 @@
 > [!info]
 > **Type:** Mechanic · **Updated:** 2026-12-14 · **Game version:** 1.3.5
 > **Tags:** #Type/Mechanic #Topic/Ballistics
-> **Sources:** [[tarkov.dev API]] (the helmet numbers $x$, $y$, $z$); the formula is this wiki's inference
+> **Sources:** [tarkov.dev API](../Sources/tarkov.dev%20API.md) (the helmet numbers $x$, $y$, $z$); the formula is this wiki's inference
 > **Code:** `ricochet_chance`, `sphere_angle` in `tools/combat.py`; figures from `tools/figures.py`
 
 # Summary
@@ -10,7 +10,7 @@ Only helmets and face shields ricochet. They're curved, so where a bullet lands 
 
 The angle $\theta$ is measured from the line perpendicular to the surface: head-on is $0°$ and a full graze is $90°$. (Measured from the surface instead, head-on is $90°$; the two conventions describe the same physics.)
 
-![[ricochet-angle.png]]
+![ricochet angle](../assets/Mechanics/ricochet-angle.png)
 
 Each armored helmet part carries three numbers in the game data:
 
@@ -36,7 +36,7 @@ On a round helmet most hits are far from grazing, so ricochet is a small effect 
 # Worked example
 
 > [!example] Tagilla's welding mask ($x = 0.4$, $y = 0.9$, $z = 70°$, the same as an Altyn) against a Kiver-M ($x = 0.2$, $y = 0.7$, $z = 85°$)
-> ![[ricochet-chance.png]]
+> ![ricochet chance](../assets/Mechanics/ricochet-chance.png)
 >
 > | Angle $\theta$ | 60° | 70° | 75° | 80° | 85° | 90° |
 > |---|---|---|---|---|---|---|
