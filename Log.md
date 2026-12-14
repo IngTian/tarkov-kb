@@ -50,3 +50,7 @@
 ## [2026-12-14] edit | relative links for GitHub
 - Converted every `[[wikilink]]` and `![[embed]]` to a relative markdown link or image path, so links and figures work on GitHub as well as in Obsidian. `tools/build_data.py` now generates the same form.
 - [AGENTS.md](AGENTS.md) states the convention; `.obsidian/app.json` makes Obsidian insert relative markdown links; [README.md](README.md) recommends reading in Obsidian.
+
+## [2026-12-14] edit | wear and damage through armor, worked hit by hit
+- [Armor Durability Damage](Mechanics/Armor%20Durability%20Damage.md): wear per hit is the same on every hit and grows with penetration squared; M855A1 into a Granit 4 hit by hit (ceramic and steel), and a weaker round that does nothing for 5 hits.
+- [Damage Through Armor](Mechanics/Damage%20Through%20Armor.md): when blunt damage applies, where its factor bottoms out, M855A1 through plate and soft armor hit by hit, and head hits to kill Tagilla through his mask for four rounds.
